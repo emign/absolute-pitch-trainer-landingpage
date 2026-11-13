@@ -88,7 +88,7 @@ export default function ConsentAndAnalytics({ dict }: Props) {
             role="dialog"
             aria-modal="false"
             aria-labelledby="consent-body"
-            className="pointer-events-auto mx-auto max-w-2xl rounded-2xl border border-[var(--color-rule)] bg-[var(--color-surface)]/95 backdrop-blur-md p-4 sm:p-5 shadow-2xl"
+            className="gp-card pointer-events-auto mx-auto max-w-2xl rounded-2xl border border-[var(--color-rule)] bg-[var(--color-surface)]/95 backdrop-blur-md p-4 sm:p-5 shadow-2xl"
           >
             <p id="consent-body" className="text-sm leading-relaxed text-[var(--color-text)]">
               {dict.consent.body}{" "}
@@ -105,13 +105,13 @@ export default function ConsentAndAnalytics({ dict }: Props) {
             <div className="mt-3 flex flex-wrap items-center justify-end gap-2">
               <button
                 onClick={() => decide("declined")}
-                className="rounded-full border border-[var(--color-rule)] px-4 py-2 text-sm font-semibold text-[var(--color-text-muted)] hover:bg-[var(--color-bg-lift)] transition"
+                className="gp-btn gp-btn--quiet gp-btn--sm rounded-full border border-[var(--color-rule)] px-4 py-2 text-sm font-semibold text-[var(--color-text-muted)] hover:bg-[var(--color-bg-lift)] transition"
               >
                 {dict.consent.decline}
               </button>
               <button
                 onClick={() => decide("accepted")}
-                className="rounded-full bg-[var(--color-primary)] px-5 py-2 text-sm font-bold text-white shadow-lg shadow-[var(--color-primary)]/30 hover:bg-[var(--color-primary-bright)] transition"
+                className="gp-btn gp-btn--sm rounded-full bg-[var(--color-primary)] px-5 py-2 text-sm font-bold text-white shadow-lg shadow-[var(--color-primary)]/30 hover:bg-[var(--color-primary-bright)] transition"
               >
                 {dict.consent.accept}
               </button>

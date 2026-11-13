@@ -55,9 +55,9 @@ export default function LanguageSwitcher({ current, label }: Props) {
         aria-label={label}
         aria-haspopup="listbox"
         aria-expanded={open}
-        className="flex items-center gap-1.5 rounded-full border border-[var(--color-rule)] bg-[var(--color-bg-lift)]/60 backdrop-blur px-3 py-1.5 text-xs font-semibold tracking-wide text-[var(--color-text)] hover:bg-[var(--color-surface)] transition"
+        className="gp-chip flex items-center gap-1.5 rounded-full border border-[var(--color-rule)] bg-[var(--color-bg-lift)]/60 backdrop-blur px-3 py-1.5 text-xs font-semibold tracking-wide text-[var(--color-text)] hover:bg-[var(--color-surface)] transition"
       >
-        <span aria-hidden className="text-[var(--color-secondary)]">◐</span>
+        <span aria-hidden className="gp-chip-glyph text-[var(--color-secondary)]">◐</span>
         <span>{LOCALE_LABELS[current].native}</span>
         <ChevronDownIcon
           size={14}
@@ -68,7 +68,7 @@ export default function LanguageSwitcher({ current, label }: Props) {
         <div
           role="listbox"
           aria-label={label}
-          className="absolute right-0 mt-2 w-44 overflow-hidden rounded-2xl border border-[var(--color-rule)] bg-[var(--color-bg-lift)]/95 backdrop-blur shadow-2xl shadow-black/60 z-50"
+          className="gp-pop absolute right-0 mt-2 w-44 overflow-hidden rounded-2xl border border-[var(--color-rule)] bg-[var(--color-bg-lift)]/95 backdrop-blur shadow-2xl shadow-black/60 z-50"
         >
           {LOCALES.map((loc) => {
             const isCurrent = loc === current;

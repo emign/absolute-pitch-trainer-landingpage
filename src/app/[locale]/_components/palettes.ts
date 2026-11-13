@@ -5,6 +5,15 @@
 
 export const PALETTES = [
   {
+    // The app's default look since 1.8. It is more than a palette: while it
+    // is active the page is drawn as a concert poster with stickers (the
+    // rules under [data-palette="gig-poster"] in globals.css).
+    id: "gig-poster",
+    name: "Gig Poster",
+    caption: "Concert poster with stickers.",
+    swatches: ["#5b2a8c", "#ff4f9a", "#ffec6e"],
+  },
+  {
     id: "jukebox-chrome",
     name: "Jukebox Chrome",
     caption: "Chrome, vinyl red, and diner neon.",
@@ -32,7 +41,10 @@ export const PALETTES = [
 
 export type PaletteId = (typeof PALETTES)[number]["id"];
 
-export const DEFAULT_PALETTE: PaletteId = "jukebox-chrome";
+// New visitors get Gig Poster, like new installs of the app; a visitor who
+// picked one of the classic palettes before keeps it (localStorage).
+export const DEFAULT_PALETTE: PaletteId = "gig-poster";
+export const POSTER_PALETTE: PaletteId = "gig-poster";
 export const PALETTE_STORAGE_KEY = "pitch-palette";
 
 export function isPaletteId(value: string): value is PaletteId {

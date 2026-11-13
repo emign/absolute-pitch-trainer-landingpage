@@ -6,12 +6,14 @@ import { usePalette } from "./usePalette";
 
 // Static imports → Turbopack content-hashed URLs that auto-bust the
 // browser cache whenever an icon file changes.
+import gigPoster from "../../../../public/app-icons/gig-poster.png";
 import jukeboxChrome from "../../../../public/app-icons/jukebox-chrome.png";
 import tubeGlow from "../../../../public/app-icons/tube-glow.png";
 import reelToReel from "../../../../public/app-icons/reel-to-reel.png";
 import rainbowPride from "../../../../public/app-icons/rainbow-pride.png";
 
 const ICONS: Record<PaletteId, StaticImageData> = {
+  "gig-poster": gigPoster,
   "jukebox-chrome": jukeboxChrome,
   "tube-glow": tubeGlow,
   "reel-to-reel": reelToReel,

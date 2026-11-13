@@ -171,3 +171,369 @@ html { scroll-behavior: smooth; }
   }
   html, body { transition: none; }
 }
+
+/*
+ * ================================================================
+ * Gig Poster look (app 1.8, default since 2026-11-13)
+ * ================================================================
+ * The house style "concert poster with stickers" (marketing-videos/
+ * STYLEGUIDE.md, PosterKit.swift in the app): thick dark outlines, hard
+ * offset shadows, tape labels, paper notes, everything slightly tilted,
+ * flat colours. No blur, glow, grain or gradients inside cards.
+ * Colour has meaning: yellow = the primary action / "now", pink = new.
+ *
+ * It is a look, not just a palette, so everything below is scoped to
+ * [data-palette="gig-poster"] and hangs on `gp-*` hook classes that the
+ * components carry next to their classic utility classes. In the four
+ * classic palettes these hooks do nothing. Unlayered rules beat
+ * Tailwind's layered utilities, so no !important is needed.
+ */
+@font-face {
+  font-family: "GP Futura";
+  src: local("Futura-CondensedExtraBold"), local("Futura Condensed ExtraBold");
+  font-weight: 100 900;
+}
+@font-face {
+  font-family: "GP Rockwell";
+  src: local("Rockwell-Bold"), local("Rockwell Bold");
+  font-weight: 100 900;
+}
+
+/* Poster-only elements: hidden in the classic palettes, natural display (block, grid ...) in Gig Poster. */
+html:not([data-palette="gig-poster"]) .gp-only { display: none; }
+
+[data-palette="gig-poster"] {
+  --color-bg: #2a1d78;
+  --color-bg-lift: #37224b;
+  --color-surface: #37224b;
+  --color-rule: #22142c;
+  --color-primary: #ff4f9a;
+  --color-primary-bright: #ff7ab4;
+  --color-secondary: #ffec6e;
+  --color-text: #fff6e2;
+  --color-text-muted: #dccfe8;
+
+  --gp-ink: #22142c;
+  --gp-cream: #fff6e2;
+  --gp-paper: #fff9ec;
+  --gp-yellow: #ffec6e;
+  --gp-pink: #ff4f9a;
+  --gp-turq: #3fd6d0;
+  --gp-lilac: #c9b6ff;
+  --gp-orange: #ff9f43;
+  --gp-wall-shadow: #160b23;
+  /* Shadow of whatever a sticker lies on; cards redefine it for their fill. */
+  --gp-sh: var(--gp-wall-shadow);
+
+  --font-poster: "GP Futura", var(--font-anton), "Hiragino Sans", "Hiragino Kaku Gothic ProN",
+    "PingFang SC", "Noto Sans JP", "Noto Sans SC", Impact, sans-serif;
+  --font-slab: "GP Rockwell", var(--font-rokkitt), "Hiragino Sans", "PingFang SC", Georgia, serif;
+}
+
+/* The wall: one fixed gradient behind the whole page. */
+html[data-palette="gig-poster"] { background: #2a1540; }
+[data-palette="gig-poster"] body { background: transparent; }
+[data-palette="gig-poster"] body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(180deg, #2a1d78 0%, #5b2a8c 45%, #3a1e5c 75%, #2a1540 100%);
+}
+[data-palette="gig-poster"] .grain::after,
+[data-palette="gig-poster"] .aurora,
+[data-palette="gig-poster"] .gp-hide { display: none; }
+[data-palette="gig-poster"] ::selection { background: var(--gp-yellow); color: var(--gp-ink); }
+
+/* ---- Type ---- */
+[data-palette="gig-poster"] .headline {
+  font-family: var(--font-poster);
+  font-weight: 800;
+  font-synthesis: none;
+  text-transform: uppercase;
+  letter-spacing: 0.012em;
+  line-height: 1.04;
+  color: var(--gp-cream);
+  -webkit-text-stroke: 0.11em var(--gp-ink);
+  paint-order: stroke fill;
+  text-shadow:
+    0.055em 0.06em 0 var(--gp-ink),
+    0.085em 0.095em 0 var(--gp-ink),
+    0.115em 0.13em 0 var(--gp-wall-shadow);
+}
+[data-palette="gig-poster"] h2.headline { rotate: -1deg; transform-origin: left center; }
+[data-palette="gig-poster"] h2.headline.gp-hero-headline { rotate: none; }
+[data-palette="gig-poster"] .gp-line { rotate: -1.5deg; transform-origin: left center; }
+[data-palette="gig-poster"] .gp-line--key { rotate: 1.2deg; font-size: 1.16em; margin-top: 0.08em; }
+[data-palette="gig-poster"] .gp-accent {
+  background: none;
+  color: var(--gp-yellow);
+  -webkit-text-fill-color: var(--gp-yellow);
+}
+/* Loud short lines on a sticker: Futura caps, flat (no outline on a light fill). */
+[data-palette="gig-poster"] .gp-title {
+  font-family: var(--font-poster);
+  font-weight: 800;
+  font-synthesis: none;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  line-height: 1.08;
+}
+/* Sentences: the "human voice" in Rockwell. */
+[data-palette="gig-poster"] .gp-body {
+  font-family: var(--font-slab);
+  font-weight: 700;
+  font-synthesis: none;
+  line-height: 1.4;
+}
+
+/* ---- Tape label ---- */
+[data-palette="gig-poster"] .gp-tape {
+  --gp-tape-fill: var(--gp-cream);
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
+  align-items: center;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  padding: 0.55em 1.2em 0.5em;
+  color: var(--gp-ink);
+  font-family: var(--font-poster);
+  font-weight: 800;
+  font-synthesis: none;
+  font-size: 0.95rem;
+  line-height: 1;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  rotate: -2deg;
+  filter: drop-shadow(3px 3px 0 var(--gp-sh));
+}
+/* The torn zig-zag ends sit on a pseudo-element so the drop shadow above is not clipped with them. */
+[data-palette="gig-poster"] .gp-tape::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--gp-tape-fill);
+  clip-path: polygon(0 0, 100% 0, calc(100% - 7px) 25%, 100% 50%, calc(100% - 7px) 75%, 100% 100%,
+    0 100%, 7px 75%, 0 50%, 7px 25%);
+}
+[data-palette="gig-poster"] .gp-tape span:empty { display: none; }
+[data-palette="gig-poster"] .gp-tape--yellow { --gp-tape-fill: var(--gp-yellow); }
+[data-palette="gig-poster"] .gp-tape--pink { --gp-tape-fill: var(--gp-pink); }
+[data-palette="gig-poster"] .gp-tape--right { rotate: 2deg; }
+[data-palette="gig-poster"] .gp-tape--sm { font-size: 0.72rem; padding: 0.45em 1em 0.4em; }
+
+/* ---- Sticker card ---- */
+[data-palette="gig-poster"] .gp-card {
+  --gp-fill: var(--gp-cream);
+  --gp-sh: color-mix(in srgb, var(--gp-fill) 52%, var(--gp-ink));
+  --color-text: var(--gp-ink);
+  --color-text-muted: #4d3c58;
+  --color-rule: var(--gp-ink);
+  --color-primary: var(--gp-ink);
+  --color-primary-bright: var(--gp-ink);
+  --color-secondary: var(--gp-ink);
+  --color-bg-lift: var(--gp-paper);
+  --color-surface: var(--gp-paper);
+  background: var(--gp-fill);
+  color: var(--gp-ink);
+  border: 3px solid var(--gp-ink);
+  box-shadow: 6px 7px 0 var(--gp-wall-shadow);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+[data-palette="gig-poster"] .gp-card--paper { --gp-fill: var(--gp-paper); border-radius: 4px; }
+[data-palette="gig-poster"] .gp-card--yellow { --gp-fill: var(--gp-yellow); }
+[data-palette="gig-poster"] .gp-card--pink { --gp-fill: var(--gp-pink); }
+[data-palette="gig-poster"] .gp-card--turq { --gp-fill: var(--gp-turq); }
+[data-palette="gig-poster"] .gp-card .headline {
+  color: var(--gp-ink);
+  -webkit-text-stroke: 0;
+  text-shadow: none;
+}
+[data-palette="gig-poster"] .gp-tilt-l { rotate: -0.7deg; }
+[data-palette="gig-poster"] .gp-tilt-r { rotate: 0.8deg; }
+/* Neighbours never share a tilt. */
+[data-palette="gig-poster"] .gp-grid > :nth-child(4n + 1) { rotate: -0.7deg; }
+[data-palette="gig-poster"] .gp-grid > :nth-child(4n + 2) { rotate: 0.5deg; }
+[data-palette="gig-poster"] .gp-grid > :nth-child(4n + 3) { rotate: -0.4deg; }
+[data-palette="gig-poster"] .gp-grid > :nth-child(4n) { rotate: 0.8deg; }
+[data-palette="gig-poster"] .gp-grid > .gp-card { transition: translate 0.12s ease; }
+[data-palette="gig-poster"] .gp-grid > .gp-card:hover { translate: -1px -3px; }
+
+/* Round icon sticker; the fill cycles through the poster colours. */
+[data-palette="gig-poster"] .gp-icon {
+  --gp-ic: var(--gp-turq);
+  border-radius: 999px;
+  border: 3px solid var(--gp-ink);
+  background: var(--gp-ic);
+  color: var(--gp-ink);
+  box-shadow: 3px 3px 0 color-mix(in srgb, var(--gp-ic) 50%, var(--gp-ink));
+}
+[data-palette="gig-poster"] .gp-grid > :nth-child(5n + 1) .gp-icon { --gp-ic: var(--gp-yellow); }
+[data-palette="gig-poster"] .gp-grid > :nth-child(5n + 2) .gp-icon { --gp-ic: var(--gp-turq); }
+[data-palette="gig-poster"] .gp-grid > :nth-child(5n + 3) .gp-icon { --gp-ic: var(--gp-pink); }
+[data-palette="gig-poster"] .gp-grid > :nth-child(5n + 4) .gp-icon { --gp-ic: var(--gp-lilac); }
+[data-palette="gig-poster"] .gp-grid > :nth-child(5n) .gp-icon { --gp-ic: var(--gp-orange); }
+
+[data-palette="gig-poster"] .gp-card .gp-title { font-size: 1.45rem; }
+[data-palette="gig-poster"] .gp-card .gp-body { font-size: 1.02rem; color: #3a2a45; }
+/* The pull quote is a loud line, not a sentence in a list. */
+[data-palette="gig-poster"] .gp-card .gp-title.gp-pull { font-size: clamp(1.6rem, 3vw, 2.2rem); }
+[data-palette="gig-poster"] .gp-plus {
+  border: 2.5px solid var(--gp-ink);
+  background: var(--gp-yellow);
+  color: var(--gp-ink);
+  font-weight: 800;
+}
+[data-palette="gig-poster"] .gp-new {
+  border: 2px solid var(--gp-ink);
+  border-radius: 6px;
+  background: var(--gp-pink);
+  color: var(--gp-ink);
+}
+
+/* ---- Buttons ---- */
+[data-palette="gig-poster"] .gp-btn {
+  background: var(--gp-yellow);
+  color: var(--gp-ink);
+  border: 3px solid var(--gp-ink);
+  border-radius: 16px;
+  box-shadow: 5px 5px 0 var(--gp-sh);
+  font-family: var(--font-poster);
+  font-weight: 800;
+  font-synthesis: none;
+  font-size: 1.12em;
+  line-height: 1.1;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  animation: none;
+  transition: translate 0.08s ease, box-shadow 0.08s ease;
+}
+[data-palette="gig-poster"] .gp-btn:hover { background: var(--gp-yellow); translate: -1px -1px; box-shadow: 6px 6px 0 var(--gp-sh); }
+[data-palette="gig-poster"] .gp-btn:active { translate: 3px 3px; box-shadow: 2px 2px 0 var(--gp-sh); }
+[data-palette="gig-poster"] .gp-btn--quiet,
+[data-palette="gig-poster"] .gp-btn--quiet:hover { background: var(--gp-cream); }
+[data-palette="gig-poster"] .gp-btn--sm { border-width: 2.5px; border-radius: 12px; box-shadow: 3px 3px 0 var(--gp-sh); white-space: nowrap; }
+/* Phone width: the nav holds logo, two chips and the download button; the outlines and hard shadows
+   cost a few pixels each, so drop the two glyphs and tighten the side padding to fit 360 px. */
+@media (max-width: 420px) {
+  [data-palette="gig-poster"] .gp-bar .gp-btn--sm { padding-left: 0.7rem; padding-right: 0.7rem; }
+  [data-palette="gig-poster"] .gp-bar .gp-btn--sm svg { display: none; }
+  [data-palette="gig-poster"] .gp-bar > div { padding-left: 0.8rem; padding-right: 0.95rem; }
+  [data-palette="gig-poster"] .gp-bar .gp-chip-glyph { display: none; }
+}
+[data-palette="gig-poster"] .gp-btn--sm:hover { box-shadow: 4px 4px 0 var(--gp-sh); }
+[data-palette="gig-poster"] .gp-btn--sm:active { translate: 2px 2px; box-shadow: 1px 1px 0 var(--gp-sh); }
+
+/* ---- Nav and footer strips, chips, menus ---- */
+[data-palette="gig-poster"] .gp-bar {
+  background: #2a1d78;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  border-bottom: 3px solid var(--gp-ink);
+}
+[data-palette="gig-poster"] .gp-bar--foot { background: #2a1540; border-bottom: 0; border-top: 3px solid var(--gp-ink); }
+[data-palette="gig-poster"] .gp-logo {
+  border: 2.5px solid var(--gp-ink);
+  box-shadow: 3px 3px 0 var(--gp-wall-shadow);
+  rotate: -4deg;
+}
+[data-palette="gig-poster"] .gp-chip {
+  --color-text: var(--gp-ink);
+  --color-secondary: var(--gp-ink);
+  background: var(--gp-cream);
+  color: var(--gp-ink);
+  border: 2.5px solid var(--gp-ink);
+  border-radius: 12px;
+  box-shadow: 3px 3px 0 var(--gp-wall-shadow);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+[data-palette="gig-poster"] .gp-chip:hover { background: var(--gp-yellow); }
+[data-palette="gig-poster"] .gp-pop {
+  --color-text: var(--gp-ink);
+  --color-text-muted: #4d3c58;
+  --color-secondary: var(--gp-ink);
+  background: var(--gp-cream);
+  border: 3px solid var(--gp-ink);
+  border-radius: 14px;
+  box-shadow: 5px 6px 0 var(--gp-wall-shadow);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+[data-palette="gig-poster"] .gp-pop [role="option"] { background: transparent; }
+[data-palette="gig-poster"] .gp-pop [role="option"]:hover,
+[data-palette="gig-poster"] .gp-pop [role="option"][aria-selected="true"] { background: var(--gp-yellow); }
+
+/* ---- Hero: rail, lamp, light cone, the video as a sticker ---- */
+[data-palette="gig-poster"] .gp-stage { padding-top: 104px; }
+[data-palette="gig-poster"] .gp-rail {
+  position: absolute;
+  top: 18px;
+  left: -22%;
+  right: -22%;
+  height: 7px;
+  border-radius: 4px;
+  background: var(--gp-ink);
+}
+[data-palette="gig-poster"] .gp-lamp {
+  position: absolute;
+  top: 18px;
+  left: 0;
+  right: 0;
+  bottom: -36px;
+  transform-origin: 50% 0;
+  animation: gp-swing 4s ease-in-out infinite alternate;
+  pointer-events: none;
+}
+[data-palette="gig-poster"] .gp-lamp svg { display: block; margin: 0 auto; width: 132px; height: 86px; overflow: visible; }
+[data-palette="gig-poster"] .gp-cone {
+  position: absolute;
+  top: 80px;
+  bottom: 0;
+  left: -14%;
+  right: -14%;
+  background: rgb(255 236 110 / 0.24);
+  clip-path: polygon(39% 0, 61% 0, 100% 100%, 0 100%);
+  animation: gp-breathe 4s ease-in-out infinite alternate;
+}
+@keyframes gp-swing {
+  from { rotate: -2.5deg; }
+  to { rotate: 2.5deg; }
+}
+@keyframes gp-breathe {
+  from { opacity: 0.8; }
+  to { opacity: 1; }
+}
+[data-palette="gig-poster"] .gp-frame {
+  position: relative;
+  z-index: 1;
+  border: 4px solid var(--gp-ink);
+  background: var(--gp-ink);
+  box-shadow: 9px 10px 0 var(--gp-wall-shadow);
+  rotate: 2deg;
+}
+
+/* ---- Showcase: the store slides as stickers ---- */
+[data-palette="gig-poster"] .gp-shot {
+  overflow: hidden;
+  border: 3px solid var(--gp-ink);
+  border-radius: 22px;
+  background: var(--gp-ink);
+  box-shadow: 7px 8px 0 var(--gp-wall-shadow);
+  transition: rotate 0.15s ease, translate 0.15s ease;
+}
+[data-palette="gig-poster"] .gp-shots > :nth-child(odd) { rotate: -1.1deg; }
+[data-palette="gig-poster"] .gp-shots > :nth-child(even) { rotate: 1deg; }
+[data-palette="gig-poster"] .gp-shots > :nth-child(3n + 2) { translate: 0 14px; }
+[data-palette="gig-poster"] .gp-shots > .gp-shot:hover { rotate: 0deg; translate: 0 -4px; }
+
+@media (prefers-reduced-motion: reduce) {
+  [data-palette="gig-poster"] .gp-lamp,
+  [data-palette="gig-poster"] .gp-cone { animation: none; }
+}

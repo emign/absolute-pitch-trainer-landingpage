@@ -6,6 +6,7 @@ import { AppleIcon } from "./Icons";
 import type { Locale } from "../_dictionaries/config";
 import { APP_STORE_DOWNLOAD_URL } from "../_dictionaries/config";
 import type { Dictionary } from "../_dictionaries/types";
+import { NEW_LABEL } from "./gigSlides";
 
 type Props = {
   locale: Locale;
@@ -14,14 +15,14 @@ type Props = {
 
 export default function Nav({ locale, dict }: Props) {
   return (
-    <header className="sticky top-0 z-40 backdrop-blur-md bg-[var(--color-bg)]/70 border-b border-[var(--color-rule)]/60">
+    <header className="gp-bar sticky top-0 z-40 backdrop-blur-md bg-[var(--color-bg)]/70 border-b border-[var(--color-rule)]/60">
       <div className="mx-auto max-w-6xl px-5 sm:px-8 h-16 flex items-center justify-between">
         <Link
           href={`/${locale}`}
           className="flex items-center gap-2.5 group"
           aria-label="Absolute Pitch Trainer"
         >
-          <span className="relative h-9 w-9 rounded-xl overflow-hidden ring-1 ring-white/10 shadow-lg shadow-black/40">
+          <span className="gp-logo relative h-9 w-9 rounded-xl overflow-hidden ring-1 ring-white/10 shadow-lg shadow-black/40">
             <PaletteIcon sizes="36px" priority className="object-cover" />
           </span>
           <span className="hidden sm:flex flex-col leading-tight">
@@ -35,13 +36,13 @@ export default function Nav({ locale, dict }: Props) {
         </Link>
 
         <div className="flex items-center gap-2 sm:gap-3">
-          <PaletteSwitcher label={dict.footer.themeLabel} />
+          <PaletteSwitcher label={dict.footer.themeLabel} newLabel={NEW_LABEL[locale]} />
           <LanguageSwitcher current={locale} label={dict.footer.languageLabel} />
           <a
             href={APP_STORE_DOWNLOAD_URL}
             target="_blank"
             rel="noopener"
-            className="flex items-center gap-2 rounded-full bg-[var(--color-primary)] px-4 py-2 text-sm font-bold text-white hover:bg-[var(--color-primary-bright)] transition shadow-lg shadow-[var(--color-primary)]/30"
+            className="gp-btn gp-btn--sm flex items-center gap-2 rounded-full bg-[var(--color-primary)] px-4 py-2 text-sm font-bold text-white hover:bg-[var(--color-primary-bright)] transition shadow-lg shadow-[var(--color-primary)]/30"
           >
             <AppleIcon size={18} />
             <span className="hidden sm:inline">{dict.nav.download}</span>

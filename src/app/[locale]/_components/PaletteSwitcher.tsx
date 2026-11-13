@@ -6,6 +6,7 @@ import {
   DEFAULT_PALETTE,
   PALETTES,
   PALETTE_STORAGE_KEY,
+  POSTER_PALETTE,
   isPaletteId,
   type PaletteId,
 } from "./palettes";
@@ -13,6 +14,8 @@ import { PALETTE_CHANGE_EVENT } from "./usePalette";
 
 type Props = {
   label: string;
+  /** Localized "New" tag shown next to Gig Poster. */
+  newLabel: string;
 };
 
 function SwatchTrio({ colors, size = 12 }: { colors: readonly string[]; size?: number }) {
@@ -34,7 +37,7 @@ function SwatchTrio({ colors, size = 12 }: { colors: readonly string[]; size?: n
   );
 }
 
-export default function PaletteSwitcher({ label }: Props) {
+export default function PaletteSwitcher({ label, newLabel }: Props) {
   const [current, setCurrent] = useState<PaletteId>(DEFAULT_PALETTE);
   const [open, setOpen] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
@@ -95,7 +98,7 @@ export default function PaletteSwitcher({ label }: Props) {
         aria-label={label}
         aria-haspopup="listbox"
         aria-expanded={open}
-        className="flex items-center gap-2 rounded-full border border-[var(--color-rule)] bg-[var(--color-bg-lift)]/60 backdrop-blur px-2.5 py-1.5 text-xs font-semibold tracking-wide text-[var(--color-text)] hover:bg-[var(--color-surface)] transition"
+        className="gp-chip flex items-center gap-2 rounded-full border border-[var(--color-rule)] bg-[var(--color-bg-lift)]/60 backdrop-blur px-2.5 py-1.5 text-xs font-semibold tracking-wide text-[var(--color-text)] hover:bg-[var(--color-surface)] transition"
       >
         <SwatchTrio colors={currentPalette.swatches} />
         <ChevronDownIcon
@@ -107,7 +110,7 @@ export default function PaletteSwitcher({ label }: Props) {
         <div
           role="listbox"
           aria-label={label}
-          className="absolute right-0 mt-2 w-64 overflow-hidden rounded-2xl border border-[var(--color-rule)] bg-[var(--color-bg-lift)]/95 backdrop-blur shadow-2xl shadow-black/60 z-50"
+          className="gp-pop absolute right-0 mt-2 w-64 overflow-hidden rounded-2xl border border-[var(--color-rule)] bg-[var(--color-bg-lift)]/95 backdrop-blur shadow-2xl shadow-black/60 z-50"
         >
           {PALETTES.map((p) => {
             const isCurrent = p.id === current;
@@ -131,6 +134,11 @@ export default function PaletteSwitcher({ label }: Props) {
                     }`}
                   >
                     {p.name}
+                    {p.id === POSTER_PALETTE && (
+                      <span className="gp-new ml-2 inline-block rounded-full bg-[var(--color-primary)] px-1.5 py-0.5 align-middle text-[9px] font-bold uppercase leading-none tracking-wider text-white">
+                        {newLabel}
+                      </span>
+                    )}
                   </span>
                   <span className="block text-[11px] text-[var(--color-text-muted)] leading-snug">
                     {p.caption}

@@ -9,11 +9,11 @@ type Props = {
 
 export default function Footer({ dict }: Props) {
   return (
-    <footer className="border-t border-[var(--color-rule)]/60 bg-[var(--color-bg-lift)]/40">
+    <footer className="gp-bar gp-bar--foot border-t border-[var(--color-rule)]/60 bg-[var(--color-bg-lift)]/40">
       <div className="mx-auto max-w-6xl px-5 sm:px-8 py-12 grid gap-10 sm:grid-cols-[1.2fr_1fr] sm:items-end">
         <div>
           <div className="flex items-center gap-3">
-            <span className="relative h-10 w-10 rounded-xl overflow-hidden ring-1 ring-white/10 shadow-lg shadow-black/40">
+            <span className="gp-logo relative h-10 w-10 rounded-xl overflow-hidden ring-1 ring-white/10 shadow-lg shadow-black/40">
               <PaletteIcon sizes="40px" className="object-cover" />
             </span>
             <div className="leading-tight">
