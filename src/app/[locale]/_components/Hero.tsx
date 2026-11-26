@@ -48,6 +48,15 @@ export default function Hero({ dict }: Props) {
             {dict.hero.sub}
           </p>
 
+          <a
+            href="#features"
+            className="gp-tape gp-tape--pink mt-6 inline-flex items-center gap-2 rounded-full border border-[var(--color-primary)]/40 bg-[var(--color-primary)]/10 px-4 py-2 text-sm font-bold text-[var(--color-text)] hover:bg-[var(--color-primary)]/20 transition"
+          >
+            <span aria-hidden>✦</span>
+            {dict.hero.news}
+            <span aria-hidden>→</span>
+          </a>
+
           <div className="mt-9 flex flex-wrap items-center gap-3 sm:gap-4">
             <a
               href={APP_STORE_DOWNLOAD_URL}

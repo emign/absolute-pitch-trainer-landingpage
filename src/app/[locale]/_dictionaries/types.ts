@@ -8,6 +8,7 @@ export type Dictionary = {
     seoHeadline: string;
     headline: string[];
     sub: string;
+    news: string;
     cta: string;
     secondary: string;
     badge: string;
