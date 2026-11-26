@@ -161,6 +161,45 @@ export function TransposeIcon({ size = 24, ...rest }: IconProps) {
   );
 }
 
+export function CoachIcon({ size = 24, ...rest }: IconProps) {
+  return (
+    <svg {...base(size)} {...rest}>
+      <path d="M10 4l1.6 4.4L16 10l-4.4 1.6L10 16l-1.6-4.4L4 10l4.4-1.6z" />
+      <path d="M18 14l.8 2.2L21 17l-2.2.8L18 20l-.8-2.2L15 17l2.2-.8z" />
+      <path d="M18.5 3.5v3M17 5h3" />
+    </svg>
+  );
+}
+
+export function SliderIcon({ size = 24, ...rest }: IconProps) {
+  return (
+    <svg {...base(size)} {...rest}>
+      <path d="M12 3v18" />
+      <rect x="8" y="8" width="8" height="5" rx="1.5" />
+      <path d="M4 6h2M4 11h2M4 16h2M18 6h2M18 11h2M18 16h2" />
+    </svg>
+  );
+}
+
+export function NotesIcon({ size = 24, ...rest }: IconProps) {
+  return (
+    <svg {...base(size)} {...rest}>
+      <rect x="3" y="5" width="18" height="14" rx="2" />
+      <path d="M9 5v8M15 5v8M6 5v5M12 5v5M18 5v5" />
+    </svg>
+  );
+}
+
+export function ResetIcon({ size = 24, ...rest }: IconProps) {
+  return (
+    <svg {...base(size)} {...rest}>
+      <path d="M4 12a8 8 0 1 0 2.4-5.7" />
+      <path d="M4 4v4h4" />
+      <path d="M10 13v-3l4-1v4" />
+    </svg>
+  );
+}
+
 export type FeatureIconName =
   | "ear"
   | "levels"
@@ -171,7 +210,11 @@ export type FeatureIconName =
   | "tuning"
   | "shield"
   | "palette"
-  | "transpose";
+  | "transpose"
+  | "coach"
+  | "slider"
+  | "notes"
+  | "reset";
 
 export function FeatureIcon({
   name,
@@ -189,6 +232,10 @@ export function FeatureIcon({
     shield: ShieldIcon,
     palette: PaletteIcon,
     transpose: TransposeIcon,
+    coach: CoachIcon,
+    slider: SliderIcon,
+    notes: NotesIcon,
+    reset: ResetIcon,
   };
   const Cmp = map[name];
   return <Cmp size={size} {...rest} />;

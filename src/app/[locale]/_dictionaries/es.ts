@@ -20,8 +20,19 @@ const es: Dictionary = {
     title: "Todo lo que necesitas. Nada más.",
     list: [
       {
+        icon: "coach",
+        badge: "Nuevo en 2.0",
+        title: "Coach con IA",
+        body: "Tu coach de entrenamiento auditivo, dentro del iPhone. El modelo de lenguaje de Apple, que funciona en el propio dispositivo, lee tus estadísticas, escribe un breve resumen de lo que destaca y te propone tres pasos que inician el modo adecuado con un toque. Todo se queda en tu dispositivo: sin cuenta y sin subir nada. Necesitas un iPhone con Apple Intelligence; si no, la app calcula el mismo informe con sus propias frases. Premium.",
+      },
+      {
+        icon: "slider",
+        badge: "Nuevo en 2.0",
+        title: "Control de tono",
+        body: "Desliza el dedo para tocar cualquier altura y mira la nota, los cents y los Hz en directo. En la Prueba oyes un tono y lo buscas en el control sin ninguna indicación; se puntúa tu desviación en cents, en tres niveles. El Juego libre es gratis, la Prueba es Premium.",
+      },
+      {
         icon: "transpose",
-        badge: "Nuevo en 1.7",
         title: "Transposición para tu instrumento",
         body: "¿Tocas clarinete, trompeta, saxo o trompa? Elige Si♭, La, Mi♭ o Fa y responde con la nota que lee tu instrumento. Ves la nota escrita en grande y el sonido real en pequeño debajo, y cambias con un toque cuando cambias de instrumento. Tus estadísticas siguen en sonido real. Premium.",
       },
@@ -32,8 +43,13 @@ const es: Dictionary = {
       },
       {
         icon: "ear",
-        title: "Cuatro modos de juego",
-        body: "Práctica — tranquila, sin presión. Quiz — contrarreloj, con puntuación y clasificación. Supervivencia — una sola vida: ¿cuántas notas seguidas aguantas? Notas Débiles — entrena justo las notas que fallas.",
+        title: "Seis modos de juego",
+        body: "Práctica — tranquila, sin presión. Quiz — contrarreloj, con puntuación y clasificación. Supervivencia — una sola vida: ¿cuántas notas seguidas aguantas? Notas Débiles — entrena justo las notas que fallas. Notas a elección — solo las que eliges. Control de tono — toca cualquier altura.",
+      },
+      {
+        icon: "notes",
+        title: "Tus notas, tu octava",
+        body: "Entrena solo las notas que elijas, por ejemplo las teclas negras, y escoge la octava 3, 4, 5 o 6 en lugar de solo la central. Premium.",
       },
       {
         icon: "flame",
@@ -44,6 +60,11 @@ const es: Dictionary = {
         icon: "calendar",
         title: "Reto Diario",
         body: "Un reto distinto cada día de la semana: teclas blancas el lunes, luego teclas negras, intervalos, tres octavas, acordes, precisión — y melodías el domingo. Así, incluso sin Premium, pruebas cada nivel una vez por semana.",
+      },
+      {
+        icon: "reset",
+        title: "Reinicio del oído",
+        body: "Si quieres, entre pregunta y pregunta suena un racimo de tonos, una cadencia corta o una serie de notas, para que reconozcas cada nota por sí sola y no por el salto desde la anterior.",
       },
       {
         icon: "chart",
@@ -93,7 +114,7 @@ const es: Dictionary = {
   cta: {
     eyebrow: "Lista cuando tú lo estés",
     title: "Entrena el oído con el que los músicos sueñan durante años.",
-    body: "Empieza gratis — Supervivencia y el Reto Diario incluidos. Premium es un pago único, sin suscripción: desbloquea los niveles superiores, el entrenamiento de Notas Débiles, estadísticas avanzadas, la transposición (Si♭, La, Mi♭, Fa), guitarra y violín, e iconos exclusivos.",
+    body: "Empieza gratis — Supervivencia y el Reto Diario incluidos. Premium es un pago único, sin suscripción: desbloquea los niveles superiores, el Coach con IA, la prueba del Control de tono, el entrenamiento de Notas Débiles, estadísticas avanzadas, la transposición (Si♭, La, Mi♭, Fa), guitarra y violín, e iconos exclusivos.",
     button: "Descargar en el App Store",
   },
   faq: {
@@ -121,8 +142,12 @@ const es: Dictionary = {
         a: "Sí. En Ajustes → Transposición eliges Si♭ (clarinete, trompeta, saxo tenor), La (clarinete), Mi♭ (saxo alto y barítono) o Fa (trompa). La app muestra entonces la nota que lee tu instrumento, con el sonido real debajo, y respondes con la nota escrita. El cambio rápido en cada sesión te ayuda a pasar del clarinete en La al de Si♭. Las estadísticas y las clasificaciones siguen en sonido real. La transposición forma parte de Premium.",
       },
       {
+        q: "¿Qué es el Coach con IA y salen mis datos del iPhone?",
+        a: "El Coach con IA (Premium) analiza tus estadísticas y te dice qué destaca: notas que fallas, las que confundes, esta semana frente a la anterior. Te da tres pasos concretos, cada uno inicia el modo adecuado con un toque. Todo ocurre en tu iPhone: sin cuenta, sin chat, sin IA en la nube y sin subir nada. En un iPhone 15 Pro, iPhone 16 o posterior con iOS 27 y Apple Intelligence, el modelo de lenguaje de Apple redacta el informe en español, inglés, alemán o francés. En los demás dispositivos y en otros idiomas, la app calcula el informe a partir de tus números, con sus propias frases.",
+      },
+      {
         q: "¿Es gratis?",
-        a: "Sí — el entrenamiento básico es gratis para siempre, igual que Supervivencia y el Reto Diario. Premium es un pago único, sin suscripción. Desbloquea los niveles de dificultad más altos (acordes, melodías), el entrenamiento de Notas Débiles, estadísticas avanzadas, la transposición (Si♭, La, Mi♭, Fa), guitarra y violín, e iconos exclusivos. Sin cuentas, sin rastreadores, sin anuncios.",
+        a: "Sí — el entrenamiento básico es gratis para siempre, igual que Supervivencia, el Reto Diario y el Juego libre del Control de tono. Premium es un pago único, sin suscripción. Desbloquea los niveles de dificultad más altos (acordes, melodías), el Coach con IA, la prueba del Control de tono, el entrenamiento de Notas Débiles, estadísticas avanzadas, la transposición (Si♭, La, Mi♭, Fa), guitarra y violín, e iconos exclusivos. Sin cuentas, sin rastreadores, sin anuncios.",
       },
     ],
   },

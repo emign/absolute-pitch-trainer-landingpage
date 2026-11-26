@@ -20,8 +20,19 @@ const fr: Dictionary = {
     title: "Tout ce qu'il te faut. Rien de superflu.",
     list: [
       {
+        icon: "coach",
+        badge: "Nouveau dans 2.0",
+        title: "Le Coach IA",
+        body: "Ton coach d'entraînement auditif, directement sur ton iPhone. Le modèle de langage d'Apple, qui tourne sur l'appareil, lit tes statistiques, écrit un court bilan de ce qui ressort et te propose trois étapes qui lancent le bon mode d'un geste. Tout reste sur ton appareil : pas de compte, rien n'est envoyé. Il faut un iPhone avec Apple Intelligence ; sinon, l'app calcule le même bilan avec ses propres phrases. Premium.",
+      },
+      {
+        icon: "slider",
+        badge: "Nouveau dans 2.0",
+        title: "Le Curseur de hauteur",
+        body: "Fais glisser ton doigt pour jouer n'importe quelle hauteur et vois la note, les cents et les Hz en direct. Dans le Test, tu entends un son et tu le retrouves sur le curseur sans aucun affichage ; ton écart est noté en cents, sur trois niveaux. Le Jeu libre est gratuit, le Test est Premium.",
+      },
+      {
         icon: "transpose",
-        badge: "Nouveau dans 1.7",
         title: "La transposition pour ton instrument",
         body: "Tu joues de la clarinette, de la trompette, du saxo ou du cor ? Choisis Si♭, La, Mi♭ ou Fa et réponds avec la note que lit ton instrument. La note écrite s'affiche en grand, le son réel en petit dessous, et tu changes d'un geste quand tu changes d'instrument. Tes statistiques restent en son réel. Premium.",
       },
@@ -32,8 +43,13 @@ const fr: Dictionary = {
       },
       {
         icon: "ear",
-        title: "Quatre modes de jeu",
-        body: "Entraînement — calme, sans pression. Quiz — chronométré, noté, classé. Survie — une seule vie : combien de notes d’affilée ? Notes Faibles — travaille précisément les notes que tu rates.",
+        title: "Six modes de jeu",
+        body: "Entraînement — calme, sans pression. Quiz — chronométré, noté, classé. Survie — une seule vie : combien de notes d’affilée ? Notes Faibles — travaille précisément les notes que tu rates. Notes au choix — seulement celles que tu sélectionnes. Curseur de hauteur — joue n'importe quelle hauteur.",
+      },
+      {
+        icon: "notes",
+        title: "Tes notes, ton octave",
+        body: "Travaille seulement les notes que tu choisis, par exemple les touches noires, et prends l'octave 3, 4, 5 ou 6 au lieu de la seule octave du milieu. Premium.",
       },
       {
         icon: "flame",
@@ -44,6 +60,11 @@ const fr: Dictionary = {
         icon: "calendar",
         title: "Défi quotidien",
         body: "Un défi différent chaque jour de la semaine : touches blanches le lundi, puis touches noires, intervalles, trois octaves, accords, précision — et mélodies le dimanche. Même sans Premium, tu essaies ainsi chaque niveau une fois par semaine.",
+      },
+      {
+        icon: "reset",
+        title: "Réinitialiser l'oreille",
+        body: "En option, un cluster de sons, une courte cadence ou une suite de notes passe entre les questions : tu reconnais chaque note seule, sans te fier à l'écart avec la précédente.",
       },
       {
         icon: "chart",
@@ -93,7 +114,7 @@ const fr: Dictionary = {
   cta: {
     eyebrow: "Prêt quand tu l'es",
     title: "Entraîne l'oreille dont les musiciens rêvent pendant des années.",
-    body: "Gratuit au départ — Survie et Défi quotidien inclus. Premium est un achat unique, sans abonnement : il débloque les niveaux supérieurs, l'entraînement des Notes Faibles, les statistiques avancées, la transposition (Si♭, La, Mi♭, Fa), la guitare et le violon, et les icônes exclusives.",
+    body: "Gratuit au départ — Survie et Défi quotidien inclus. Premium est un achat unique, sans abonnement : il débloque les niveaux supérieurs, le Coach IA, le test du Curseur de hauteur, l'entraînement des Notes Faibles, les statistiques avancées, la transposition (Si♭, La, Mi♭, Fa), la guitare et le violon, et les icônes exclusives.",
     button: "Télécharger sur l'App Store",
   },
   faq: {
@@ -121,8 +142,12 @@ const fr: Dictionary = {
         a: "Oui. Dans Réglages → Transposition, choisis Si♭ (clarinette, trompette, saxo ténor), La (clarinette), Mi♭ (saxo alto et baryton) ou Fa (cor). L'app affiche alors la note que lit ton instrument, avec le son réel en dessous, et tu réponds avec la note écrite. Le changement rapide dans chaque séance t'aide à passer de la clarinette en La à celle en Si♭. Les statistiques et les classements restent en son réel. La transposition fait partie de Premium.",
       },
       {
+        q: "Qu'est-ce que le Coach IA, et mes données restent-elles sur l'appareil ?",
+        a: "Le Coach IA (Premium) analyse tes statistiques et te dit ce qui ressort : notes ratées, notes confondues, cette semaine comparée à la précédente. Il te propose trois étapes concrètes, chacune lançant le bon mode d'un geste. Tout se passe sur ton iPhone : pas de compte, pas de chat, pas d'IA dans le cloud, rien n'est envoyé. Sur un iPhone 15 Pro, iPhone 16 ou plus récent avec iOS 27 et Apple Intelligence, le modèle de langage d'Apple rédige le bilan en français, anglais, allemand ou espagnol. Sur tous les autres appareils et dans les autres langues, l'app calcule le bilan à partir de tes chiffres, avec ses propres phrases.",
+      },
+      {
         q: "Est-ce gratuit ?",
-        a: "Oui — l'entraînement de base est gratuit pour toujours, tout comme la Survie et le Défi quotidien. Premium est un achat unique, sans abonnement. Il débloque les niveaux supérieurs (accords, mélodies), l'entraînement des Notes Faibles, les statistiques avancées, la transposition (Si♭, La, Mi♭, Fa), la guitare et le violon, et les icônes exclusives. Pas de compte, pas de tracker, pas de pub.",
+        a: "Oui — l'entraînement de base est gratuit pour toujours, tout comme la Survie, le Défi quotidien et le Jeu libre du Curseur de hauteur. Premium est un achat unique, sans abonnement. Il débloque les niveaux supérieurs (accords, mélodies), le Coach IA, le test du Curseur de hauteur, l'entraînement des Notes Faibles, les statistiques avancées, la transposition (Si♭, La, Mi♭, Fa), la guitare et le violon, et les icônes exclusives. Pas de compte, pas de tracker, pas de pub.",
       },
     ],
   },

@@ -52,6 +52,7 @@ export default async function LocalePage({ params }: Props) {
     description: dict.hero.sub,
     applicationCategory: "MusicApplication",
     operatingSystem: "iOS 17+",
+    softwareVersion: "2.0.0",
     inLanguage: HTML_LANG[locale],
     url: APP_STORE_URL,
     offers: {

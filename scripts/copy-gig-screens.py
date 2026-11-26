@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Copies the Gig Poster store slides (since app 1.8) into public/screens-gig/<locale>/ for the poster look of the page.
+"""Copies the Gig Poster store slides (8 slides since app 2.0: coach, pitchslider, hero, puretone, octaves, levels, melodies, themes) into public/screens-gig/<locale>/ for the poster look of the page.
 
 Source: ../marketing-videos/promo-shots-scene-test/<locale>/NN-<key>-1320x2868.png (built by
 marketing-videos/synthcut/build_shots_scene.py). Written as 720 px wide JPEGs (next/image scales them further),
@@ -20,9 +20,13 @@ WIDTH = 720
 
 for loc in LOCALES:
     files = sorted(glob.glob(os.path.join(SRC, loc, "*-1320x2868.png")))
-    if len(files) != 6:
-        raise SystemExit(f"{loc}: expected 6 slides, found {len(files)}")
+    if len(files) != 8:
+        raise SystemExit(f"{loc}: expected 8 slides, found {len(files)}")
     os.makedirs(os.path.join(OUT, loc), exist_ok=True)
+    keep = {os.path.basename(f).replace("-1320x2868.png", ".jpg") for f in files}
+    for old in os.listdir(os.path.join(OUT, loc)):  # drop slides that are no longer part of the set
+        if old not in keep:
+            os.remove(os.path.join(OUT, loc, old))
     for f in files:
         name = os.path.basename(f).replace("-1320x2868.png", ".jpg")        # 01-hero.jpg ...
         im = Image.open(f).convert("RGB")

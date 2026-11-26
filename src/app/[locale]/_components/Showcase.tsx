@@ -24,9 +24,9 @@ export default function Showcase({ locale, dict }: Props) {
           </div>
         </div>
 
-        {/* Gig Poster: the six store slides of app 1.8 as tilted stickers. They
+        {/* Gig Poster: the eight store slides of app 2.0 as tilted stickers. They
             carry their own headline, so there is no caption. */}
-        <div className="gp-only gp-shots mt-14 grid grid-cols-2 gap-x-5 gap-y-9 sm:gap-x-8 md:grid-cols-3">
+        <div className="gp-only gp-shots mt-14 grid grid-cols-2 gap-x-5 gap-y-9 sm:gap-x-8 md:grid-cols-4">
           {GIG_SLIDES[locale].map((s) => (
             <figure key={s.file} className="gp-shot relative aspect-[1320/2868]">
               <Image
@@ -41,7 +41,7 @@ export default function Showcase({ locale, dict }: Props) {
         </div>
 
         {/* Classic palettes: the framed app screens with captions. */}
-        <div className="gp-hide mt-14 grid gap-6 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5">
+        <div className="gp-hide mt-14 grid gap-6 sm:grid-cols-2 md:grid-cols-4 lg:grid-cols-5">
           {dict.screens.list.map((s, idx) => {
             const headlineParts = s.headline.split("/").map((p) => p.trim());
             return (

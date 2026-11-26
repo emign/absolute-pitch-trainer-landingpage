@@ -20,19 +20,19 @@ export default function Features({ dict }: Props) {
         </h2>
       </div>
 
-      <div className="gp-grid mt-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      <div className="gp-grid mt-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-6">
         {dict.features.list.map((f, idx) =>
           f.badge ? (
-            // Highlighted "new" card: spans the whole grid so the cards below stay an even 3 × 3.
+            // Highlighted "new" cards come in pairs: half the grid each (3 of 6 columns), the cards below take 2 of 6, an even 3 × 4.
             <article
               key={idx}
-              className="gp-card gp-card--pink group relative overflow-hidden rounded-3xl border border-[var(--color-primary)]/40 bg-[var(--color-surface)]/70 p-6 sm:p-8 sm:col-span-2 lg:col-span-3 transition hover:border-[var(--color-primary)]/70"
+              className="gp-card gp-card--pink group relative overflow-hidden rounded-3xl border border-[var(--color-primary)]/40 bg-[var(--color-surface)]/70 p-6 sm:p-8 lg:col-span-3 transition hover:border-[var(--color-primary)]/70"
             >
               <div
                 className="gp-hide absolute -right-16 -top-16 h-48 w-48 rounded-full bg-[var(--color-primary)]/15 blur-3xl"
                 aria-hidden
               />
-              <div className="relative flex flex-col gap-5 sm:flex-row sm:items-start sm:gap-7">
+              <div className="relative flex flex-col gap-5 lg:flex-row lg:items-start lg:gap-6">
                 <div className="gp-icon flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl border border-[var(--color-primary)]/40 bg-[var(--color-bg-lift)] text-[var(--color-primary-bright)]">
                   <FeatureIcon name={f.icon} size={30} />
                 </div>
@@ -52,7 +52,7 @@ export default function Features({ dict }: Props) {
           ) : (
             <article
               key={idx}
-              className="gp-card group relative overflow-hidden rounded-3xl border border-[var(--color-rule)] bg-[var(--color-bg-lift)]/60 p-6 sm:p-7 transition hover:border-[var(--color-primary)]/50 hover:bg-[var(--color-surface)]/70"
+              className="gp-card group relative overflow-hidden rounded-3xl lg:col-span-2 border border-[var(--color-rule)] bg-[var(--color-bg-lift)]/60 p-6 sm:p-7 transition hover:border-[var(--color-primary)]/50 hover:bg-[var(--color-surface)]/70"
             >
               <div
                 className="gp-hide absolute -right-12 -top-12 h-32 w-32 rounded-full bg-[var(--color-primary)]/10 blur-2xl opacity-0 group-hover:opacity-100 transition"

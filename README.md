@@ -33,7 +33,7 @@ Two looks, switched with the theme chip in the nav (`PaletteSwitcher`, stored in
   fallbacks). It is a look, not only a palette: every rule lives under
   `[data-palette="gig-poster"]` in `src/app/globals.css` and hangs on `gp-*` hook classes
   that the components carry next to their classic classes. `gp-only` shows an element only
-  in this look, `gp-hide` hides one in it. The showcase shows the six store slides of 1.8
+  in this look, `gp-hide` hides one in it. The showcase shows the eight store slides of 2.0 (coach, pitchslider, hero, puretone, octaves, levels, melodies, themes)
   (`public/screens-gig/<locale>/`, copied by `python3 scripts/copy-gig-screens.py`; alt texts
   in `_components/gigSlides.ts`). The hero video has one clip per look: `public/video/name-this-note-gig.mp4`
   (app recorded in Gig Poster, graphics in the house style; built by

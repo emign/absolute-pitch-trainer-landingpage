@@ -20,8 +20,19 @@ const en: Dictionary = {
     title: "Everything you need. Nothing you don't.",
     list: [
       {
+        icon: "coach",
+        badge: "New in 2.0",
+        title: "AI Coach",
+        body: "Your own ear-training coach, right on your iPhone. Apple's on-device language model reads your statistics, writes a short summary of what stands out and sets three next steps that start the right mode with one tap. Everything stays on your device: no account, nothing uploaded. It needs an iPhone with Apple Intelligence; on other devices the app builds the same report from its own sentences. Premium.",
+      },
+      {
+        icon: "slider",
+        badge: "New in 2.0",
+        title: "Pitch Slider",
+        body: "Slide your finger to play any pitch and watch the note, cents and Hz change live. In the Test you hear a tone, then find it on the slider with no read-out and get scored in cents, across three levels. Free Play is free; the Test is Premium.",
+      },
+      {
         icon: "transpose",
-        badge: "New in 1.7",
         title: "Transposition for your instrument",
         body: "Play clarinet, trumpet, sax or horn? Set B♭, A, E♭ or F and answer with the note your instrument reads. You see the written note big and the concert pitch small underneath, and switch with one tap when you change instruments. Your stats stay in concert pitch. Premium.",
       },
@@ -32,8 +43,13 @@ const en: Dictionary = {
       },
       {
         icon: "ear",
-        title: "Four game modes",
-        body: "Practice keeps the pressure off. Quiz puts your accuracy on the clock and on the scoreboard. Survival gives you one life — how many notes in a row can you name? Weak Notes drills exactly the notes you keep missing.",
+        title: "Six game modes",
+        body: "Practice keeps the pressure off. Quiz puts your accuracy on the clock and on the scoreboard. Survival gives you one life — how many notes in a row can you name? Weak Notes drills exactly the notes you keep missing. Custom Notes uses only the notes you pick, and the Pitch Slider plays any pitch you slide to.",
+      },
+      {
+        icon: "notes",
+        title: "Your notes, your octave",
+        body: "Train only the notes you pick, the black keys for example, and choose octave 3, 4, 5 or 6 instead of only the middle one. Premium.",
       },
       {
         icon: "flame",
@@ -44,6 +60,11 @@ const en: Dictionary = {
         icon: "calendar",
         title: "Daily Challenge",
         body: "A different challenge for every day of the week: white keys on Monday, then black keys, intervals, three octaves, chords, precision — and melodies on Sunday. So even without Premium, you get to try every level once a week.",
+      },
+      {
+        icon: "reset",
+        title: "Ear Reset",
+        body: "Optionally, a tone cluster, a short cadence or a run of notes plays between questions, so you name each note on its own instead of judging the step from the last one.",
       },
       {
         icon: "chart",
@@ -93,7 +114,7 @@ const en: Dictionary = {
   cta: {
     eyebrow: "Ready when you are",
     title: "Train the ear musicians spend years dreaming about.",
-    body: "Free to start — Survival and the Daily Challenge included. Premium is a one-time purchase, no subscription: it unlocks the higher difficulty levels, Weak Notes training, advanced statistics, transposition for B♭, A, E♭ and F instruments, guitar & violin, and exclusive app icons.",
+    body: "Free to start — Survival and the Daily Challenge included. Premium is a one-time purchase, no subscription: it unlocks the higher difficulty levels, the AI Coach, the Pitch Slider test, Weak Notes training, advanced statistics, transposition for B♭, A, E♭ and F instruments, guitar & violin, and exclusive app icons.",
     button: "Download on the App Store",
   },
   faq: {
@@ -121,8 +142,12 @@ const en: Dictionary = {
         a: "Yes. Under Settings → Transposition, choose B♭ (clarinet, trumpet, tenor sax), A (clarinet), E♭ (alto and baritone sax) or F (horn). The app then shows the note your instrument reads, with the concert pitch underneath, and you answer with the written note. A quick switch in every session helps when you change between A and B♭ clarinet. Statistics and leaderboards stay in concert pitch. Transposition is part of Premium.",
       },
       {
+        q: "What is the AI Coach, and does my data leave my phone?",
+        a: "The AI Coach (Premium) reads your statistics and tells you what stands out: notes you miss, pairs you confuse, this week against last week. It gives you three concrete next steps, each starting the right mode with one tap. It all happens on your iPhone: no account, no chat, no cloud AI, nothing uploaded. On an iPhone 15 Pro, iPhone 16 or newer with iOS 27 and Apple Intelligence, Apple's on-device language model words the report in English, German, Spanish or French. On every other device, and in other languages, the app calculates the same report from your numbers with its own sentences.",
+      },
+      {
         q: "Is the app free?",
-        a: "Yes — the core training is free forever, and so are Survival and the Daily Challenge. Premium is a one-time purchase, no subscription. It unlocks the higher difficulty levels (chords, melodies), Weak Notes training, advanced statistics, transposition for B♭, A, E♭ and F instruments, guitar and violin sounds, and exclusive app icons. No accounts, no trackers, no ads.",
+        a: "Yes — the core training is free forever, and so are Survival, the Daily Challenge and Pitch Slider Free Play. Premium is a one-time purchase, no subscription. It unlocks the higher difficulty levels (chords, melodies), the AI Coach, the Pitch Slider test, Weak Notes training, advanced statistics, transposition for B♭, A, E♭ and F instruments, guitar and violin sounds, and exclusive app icons. No accounts, no trackers, no ads.",
       },
     ],
   },

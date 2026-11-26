@@ -20,8 +20,19 @@ const de: Dictionary = {
     title: "Alles, was du brauchst. Nichts, was du nicht brauchst.",
     list: [
       {
+        icon: "coach",
+        badge: "Neu in 2.0",
+        title: "KI-Coach",
+        body: "Dein persönlicher Gehörbildungs-Coach direkt auf dem iPhone. Das Sprachmodell von Apple läuft auf dem Gerät, wertet deine Statistik aus, fasst kurz zusammen, was auffällt, und schlägt dir drei nächste Schritte vor, die per Fingertipp den passenden Modus starten. Alles bleibt auf deinem Gerät: kein Konto, nichts wird hochgeladen. Dafür brauchst du ein iPhone mit Apple Intelligence; sonst berechnet die App denselben Bericht aus deinen Zahlen. Premium.",
+      },
+      {
+        icon: "slider",
+        badge: "Neu in 2.0",
+        title: "Ton-Slider",
+        body: "Zieh den Finger über den Regler und spiel jede beliebige Tonhöhe – Note, Cent und Hz siehst du live. Im Test hörst du einen Ton und suchst ihn ohne Anzeige auf dem Slider; bewertet wird deine Abweichung in Cent, in drei Stufen. Freies Spiel ist gratis, der Test ist Premium.",
+      },
+      {
         icon: "transpose",
-        badge: "Neu in 1.7",
         title: "Transposition für dein Instrument",
         body: "Du spielst Klarinette, Trompete, Sax oder Horn? Stell B, A, Es oder F ein und antworte mit dem Ton, den dein Instrument liest. Groß siehst du den geschriebenen Ton, klein darunter den klingenden. Beim Instrumentwechsel stellst du mit einem Tipp um. Deine Statistik bleibt klingend. Premium.",
       },
@@ -32,8 +43,13 @@ const de: Dictionary = {
       },
       {
         icon: "ear",
-        title: "Vier Spielmodi",
-        body: "Übung – entspannt, ohne Druck. Quiz – auf Zeit, mit Punkten und Bestenliste. Survival – ein Leben: Wie viele Töne schaffst du in Folge? Schwache Noten – trainiert gezielt die Töne, die du verfehlst.",
+        title: "Sechs Spielmodi",
+        body: "Übung – entspannt, ohne Druck. Quiz – auf Zeit, mit Punkten und Bestenliste. Survival – ein Leben: Wie viele Töne schaffst du in Folge? Schwache Noten – trainiert gezielt die Töne, die du verfehlst. Eigene Noten – nur die Töne, die du auswählst. Ton-Slider – spiel jede Tonhöhe.",
+      },
+      {
+        icon: "notes",
+        title: "Deine Töne, deine Oktave",
+        body: "Trainiere nur die Töne, die du auswählst, etwa die schwarzen Tasten, und wähl die Oktave 3, 4, 5 oder 6 statt nur der mittleren. Premium.",
       },
       {
         icon: "flame",
@@ -44,6 +60,11 @@ const de: Dictionary = {
         icon: "calendar",
         title: "Tägliche Herausforderung",
         body: "Jeden Wochentag eine andere: montags weiße Tasten, dann schwarze Tasten, Intervalle, drei Oktaven, Akkorde, Präzision – und sonntags Melodien. So probierst du auch ohne Premium jedes Level einmal pro Woche aus.",
+      },
+      {
+        icon: "reset",
+        title: "Ohr-Reset",
+        body: "Auf Wunsch spielt zwischen den Aufgaben eine Tontraube, eine kurze Kadenz oder eine Tonfolge. So bestimmst du jeden Ton für sich, statt am Abstand zum vorigen.",
       },
       {
         icon: "chart",
@@ -93,7 +114,7 @@ const de: Dictionary = {
   cta: {
     eyebrow: "Bereit, wenn du es bist",
     title: "Trainiere das Gehör, von dem Musiker jahrelang träumen.",
-    body: "Kostenlos starten – Survival und die Tägliche Herausforderung inklusive. Premium ist ein Einmalkauf, kein Abo: Es schaltet höhere Schwierigkeitsstufen, das Schwache-Noten-Training, erweiterte Statistik, die Transposition für B-, A-, Es- und F-Instrumente, Gitarre & Geige und exklusive App-Icons frei.",
+    body: "Kostenlos starten – Survival und die Tägliche Herausforderung inklusive. Premium ist ein Einmalkauf, kein Abo: Es schaltet höhere Schwierigkeitsstufen, den KI-Coach, den Ton-Slider-Test, das Schwache-Noten-Training, erweiterte Statistik, die Transposition für B-, A-, Es- und F-Instrumente, Gitarre & Geige und exklusive App-Icons frei.",
     button: "Im App Store laden",
   },
   faq: {
@@ -121,8 +142,12 @@ const de: Dictionary = {
         a: "Ja. Unter Einstellungen → Transposition wählst du B (Klarinette, Trompete, Tenorsax), A (Klarinette), Es (Alt- und Baritonsax) oder F (Horn). Die App zeigt dann den Ton, den dein Instrument liest, darunter klein den klingenden Ton, und du antwortest mit dem geschriebenen Ton. Mit dem Schnellwechsel in jeder Runde wechselst du zum Beispiel zwischen A- und B-Klarinette. Statistik und Bestenlisten bleiben klingend. Die Transposition gehört zu Premium.",
       },
       {
+        q: "Was ist der KI-Coach, und bleiben meine Daten auf dem Gerät?",
+        a: "Der KI-Coach (Premium) wertet deine Statistik aus und zeigt, was auffällt: verfehlte und verwechselte Töne, diese Woche im Vergleich zur letzten. Dazu gibt er dir drei konkrete nächste Schritte, die per Fingertipp den passenden Modus starten. Alles läuft auf deinem iPhone: kein Konto, kein Chat, keine Cloud-KI, nichts wird hochgeladen. Auf einem iPhone 15 Pro, iPhone 16 oder neuer mit iOS 27 und Apple Intelligence formuliert das Sprachmodell von Apple den Bericht auf Deutsch, Englisch, Spanisch oder Französisch. Auf allen anderen Geräten und in anderen Sprachen berechnet die App den Bericht aus deinen Zahlen und mit eigenen Sätzen.",
+      },
+      {
         q: "Ist die App kostenlos?",
-        a: "Ja – das Kerntraining ist für immer kostenlos, Survival und die Tägliche Herausforderung ebenso. Premium ist ein Einmalkauf, kein Abo. Es schaltet die höheren Schwierigkeitsstufen (Akkorde, Melodien), das Schwache-Noten-Training, erweiterte Statistik, die Transposition für B-, A-, Es- und F-Instrumente, Gitarre & Geige und exklusive App-Icons frei. Keine Accounts, keine Tracker, keine Werbung.",
+        a: "Ja – das Kerntraining ist für immer kostenlos, Survival, die Tägliche Herausforderung und das Freie Spiel im Ton-Slider ebenso. Premium ist ein Einmalkauf, kein Abo. Es schaltet die höheren Schwierigkeitsstufen (Akkorde, Melodien), den KI-Coach, den Ton-Slider-Test, das Schwache-Noten-Training, erweiterte Statistik, die Transposition für B-, A-, Es- und F-Instrumente, Gitarre & Geige und exklusive App-Icons frei. Keine Accounts, keine Tracker, keine Werbung.",
       },
     ],
   },

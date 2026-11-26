@@ -27,10 +27,14 @@ export type Dictionary = {
         | "tuning"
         | "shield"
         | "palette"
-        | "transpose";
+        | "transpose"
+        | "coach"
+        | "slider"
+        | "notes"
+        | "reset";
       title: string;
       body: string;
-      /** Short badge (e.g. "New in 1.7"); a card with a badge spans the full grid width. */
+      /** Short badge (e.g. "New in 2.0"); a card with a badge is a larger, highlighted card (two of them sit side by side). */
       badge?: string;
     }>;
   };

@@ -530,7 +530,7 @@ html[data-palette="gig-poster"] { background: #2a1540; }
 }
 [data-palette="gig-poster"] .gp-shots > :nth-child(odd) { rotate: -1.1deg; }
 [data-palette="gig-poster"] .gp-shots > :nth-child(even) { rotate: 1deg; }
-[data-palette="gig-poster"] .gp-shots > :nth-child(3n + 2) { translate: 0 14px; }
+[data-palette="gig-poster"] .gp-shots > :nth-child(even) { translate: 0 14px; }
 [data-palette="gig-poster"] .gp-shots > .gp-shot:hover { rotate: 0deg; translate: 0 -4px; }
 
 @media (prefers-reduced-motion: reduce) {
