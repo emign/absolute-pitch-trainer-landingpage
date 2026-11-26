@@ -83,8 +83,8 @@ const fr: Dictionary = {
       },
       {
         icon: "palette",
-        title: "Quatre palettes accordées à la main",
-        body: "Tube Glow, Jukebox Chrome, Reel-to-Reel, Rainbow Pride. Plus des icônes d'app alternatives.",
+        title: "Cinq looks",
+        body: "Le thème Gig Poster (affiche de concert) et quatre palettes réglées à la main : Tube Glow, Jukebox Chrome, Reel-to-Reel, Rainbow Pride. Plus des icônes d'app alternatives.",
       },
       {
         icon: "shield",

@@ -83,8 +83,8 @@ const ja: Dictionary = {
       },
       {
         icon: "palette",
-        title: "手作業で調整された4つのパレット",
-        body: "Tube Glow、Jukebox Chrome、Reel-to-Reel、Rainbow Pride。さらに代替アプリアイコン。",
+        title: "5つのルック",
+        body: "コンサートポスター風のテーマ Gig Poster と、手作業で調整された4つのパレット（Tube Glow、Jukebox Chrome、Reel-to-Reel、Rainbow Pride）。さらに代替アプリアイコン。",
       },
       {
         icon: "shield",

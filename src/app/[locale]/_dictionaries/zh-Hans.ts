@@ -83,8 +83,8 @@ const zhHans: Dictionary = {
       },
       {
         icon: "palette",
-        title: "四套手工调校的配色",
-        body: "Tube Glow、Jukebox Chrome、Reel-to-Reel、Rainbow Pride。还有可替换的应用图标。",
+        title: "五种外观",
+        body: "演唱会海报主题 Gig Poster，外加四套手工调校的配色：Tube Glow、Jukebox Chrome、Reel-to-Reel、Rainbow Pride。还有可替换的应用图标。",
       },
       {
         icon: "shield",

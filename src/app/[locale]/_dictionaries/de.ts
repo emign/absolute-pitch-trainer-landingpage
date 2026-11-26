@@ -83,8 +83,8 @@ const de: Dictionary = {
       },
       {
         icon: "palette",
-        title: "Vier handgestimmte Paletten",
-        body: "Tube Glow, Jukebox Chrome, Reel-to-Reel, Rainbow Pride. Plus alternative App-Icons.",
+        title: "Fünf Looks",
+        body: "Das Konzertplakat-Design Gig Poster und vier handgestimmte Paletten: Tube Glow, Jukebox Chrome, Reel-to-Reel, Rainbow Pride. Dazu alternative App-Icons.",
       },
       {
         icon: "shield",

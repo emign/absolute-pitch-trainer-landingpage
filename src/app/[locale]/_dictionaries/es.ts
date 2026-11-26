@@ -83,8 +83,8 @@ const es: Dictionary = {
       },
       {
         icon: "palette",
-        title: "Cuatro paletas afinadas a mano",
-        body: "Tube Glow, Jukebox Chrome, Reel-to-Reel, Rainbow Pride. Más iconos de app alternativos.",
+        title: "Cinco estilos",
+        body: "El tema de cartel de concierto Gig Poster y cuatro paletas afinadas a mano: Tube Glow, Jukebox Chrome, Reel-to-Reel, Rainbow Pride. Más iconos de app alternativos.",
       },
       {
         icon: "shield",

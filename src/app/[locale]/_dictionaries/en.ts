@@ -83,8 +83,8 @@ const en: Dictionary = {
       },
       {
         icon: "palette",
-        title: "Four hand-tuned palettes",
-        body: "Tube Glow, Jukebox Chrome, Reel-to-Reel, Rainbow Pride. Plus alternate app icons.",
+        title: "Five looks",
+        body: "The Gig Poster concert-poster look plus four hand-tuned palettes: Tube Glow, Jukebox Chrome, Reel-to-Reel, Rainbow Pride. Plus alternate app icons.",
       },
       {
         icon: "shield",
