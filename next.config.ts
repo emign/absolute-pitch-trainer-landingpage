@@ -41,6 +41,7 @@ const nextConfig: NextConfig = {
   async rewrites() {
     return [
       { source: "/test/wer-wars", destination: "/test/wer-wars.html" },
+      { source: "/test/tt", destination: "/test/tt.html" },
       // Browser game "Who did it?": static file public/who-did-it.html.
       { source: "/who-did-it", destination: "/who-did-it.html" },
     ];
