@@ -1488,7 +1488,7 @@ function frame(t,dt){
   for(let n=1;n<=8;n++)showSpr("pre"+n,gameOn&&!vHide&&R.lvl+1===n,t);
   for(const c of [50,30,20,14,10,7,5,3])showSpr("pm"+c,(play||nm==="question"||sus)&&!vHide&&Math.abs(R.cents)===c,t);
   ["tuba","trumpet","horn","trombone"].forEach(k=>showSpr("m_"+k,(gameOn||nm==="start")&&!rev&&!vHide&&k===(gameOn?R.kind:instKind),t));
-  showSpr("onebyone",play&&u<CHORDT-0.3,t);showSpr("together",play&&u>=CHORDT-0.3,t);showSpr("who",nm==="question"||(play&&G.R&&G.R.heard&&u>=PLAYEND-0.2),t);
+  showSpr("onebyone",play&&u<CHORDT-0.3,t);showSpr("together",play&&u>=CHORDT-0.3&&u<PLAYEND-0.45,t);showSpr("who",nm==="question"||(play&&G.R&&G.R.heard&&u>=PLAYEND-0.2),t);
   for(let j=0;j<4;j++){showSpr("was"+j,demo&&uu<FIXT-0.1&&uu>=0.4&&j===C,t);showSpr("not"+j,accP&&u>=0.4&&uu<-0.12&&j===ST.accused,t);showSpr("got"+j,okV&&u>=0.4&&uu<-0.12&&j===ST.accused,t)}
   showSpr("high",demo&&uu>=0.55&&uu<FIXT-0.1&&R.cents>0,t);showSpr("low",demo&&uu>=0.55&&uu<FIXT-0.1&&R.cents<0,t);
   for(const c of [50,30,20,14,10,7,5,3]){showSpr("cp"+c,demo&&uu>=0.75&&uu<FIXT-0.1&&R.cents===c,t);showSpr("cm"+c,demo&&uu>=0.75&&uu<FIXT-0.1&&R.cents===-c,t)}
