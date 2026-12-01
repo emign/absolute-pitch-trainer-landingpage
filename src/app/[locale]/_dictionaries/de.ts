@@ -16,6 +16,22 @@ const de: Dictionary = {
     badge: "iPhone · iOS 17+",
     videoPlay: "Mit Ton abspielen",
   },
+  whoDidIt: {
+    eyebrow: "Gratis im Browser",
+    title: "Who did it?",
+    sub: "Einer der vier ist verstimmt. Hörst du es?",
+    body: "Vier Verdächtige spielen denselben Ton. Tippe auf den Täter, bevor deine Herzen aufgebraucht sind.",
+    hearts: "3 Herzen",
+    button: "Jetzt spielen",
+    meta: "8 Fälle · 3 Herzen · ohne Download",
+    alt: "Vier Notenfiguren mit Posaunen auf einer Clubbühne, eine davon spielt verstimmt",
+    heroLink: "Gehörtest spielen",
+    navLink: "Who did it?",
+  },
+  inApp: {
+    tiktokHint: "Öffnet sich der App Store nicht, tippe auf ••• und wähle „Im Browser öffnen“.",
+    dismiss: "Schließen",
+  },
   features: {
     eyebrow: "Für echte Ohren",
     title: "Alles, was du brauchst. Nichts, was du nicht brauchst.",

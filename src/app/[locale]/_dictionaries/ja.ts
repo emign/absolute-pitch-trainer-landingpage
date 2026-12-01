@@ -16,6 +16,22 @@ const ja: Dictionary = {
     badge: "iPhone · iOS 17+",
     videoPlay: "音声付きで再生",
   },
+  whoDidIt: {
+    eyebrow: "ブラウザで無料",
+    title: "Who did it?",
+    sub: "4人のうち1人だけ、音が外れています。聞き分けられますか?",
+    body: "4人の容疑者が同じ音を鳴らします。ハートがなくなる前に、犯人をタップしましょう。",
+    hearts: "ハート3つ",
+    button: "いますぐ遊ぶ",
+    meta: "全8事件 · ハート3つ · ダウンロード不要",
+    alt: "クラブのステージでトロンボーンを吹く4人の音符キャラクター。1人だけ音が外れている",
+    heroLink: "耳のテストで遊ぶ",
+    navLink: "Who did it?",
+  },
+  inApp: {
+    tiktokHint: "App Storeが開かないときは、「•••」をタップして「ブラウザで開く」を選んでください。",
+    dismiss: "閉じる",
+  },
   features: {
     eyebrow: "本物の耳のために",
     title: "必要なすべて。余計なものはなし。",

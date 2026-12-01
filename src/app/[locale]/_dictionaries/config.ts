@@ -39,6 +39,17 @@ export const APP_STORE_URL =
 export const APP_STORE_CAMPAIGN = "pt=117720297&ct=website";
 export const APP_STORE_DOWNLOAD_URL = `${APP_STORE_URL}?${APP_STORE_CAMPAIGN}&mt=8`;
 
+// Campaign token per traffic source. The server always renders "website"
+// (the pages are static); the client swaps in "tiktok" or "instagram" after
+// hydration when the visit comes from there (see _components/campaign.ts).
+export const CAMPAIGNS = ["website", "tiktok", "instagram"] as const;
+export type Campaign = (typeof CAMPAIGNS)[number];
+export const appStoreDownloadUrl = (ct: Campaign) =>
+  `${APP_STORE_URL}?pt=117720297&ct=${ct}&mt=8`;
+
+// The browser game (static file public/who-did-it.html, English only).
+export const WHO_DID_IT_URL = "/who-did-it";
+
 // The privacy policy + Impressum now live on the landing page itself
 // (see `src/app/privacy/page.tsx`). The legacy GitHub-Pages URL at
 // `emign.github.io/absolute-pitch-trainer-legal/` is no longer

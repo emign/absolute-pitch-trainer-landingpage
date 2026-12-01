@@ -18,6 +18,7 @@ Key facts:
 ## Pages
 
 - [Home (English)](https://absolutepitchtrainer.app/en): features, game modes, screenshots, the science behind it and FAQ
+- [Who did it? (free browser game, English)](https://absolutepitchtrainer.app/who-did-it): four note figures play the same note, one is out of tune by 50 down to 3 cents, tap the culprit; 8 cases, 3 hearts, nothing to install
 - [Support & Feedback](https://absolutepitchtrainer.app/support): help with purchases, restoring Premium, reminders, and reporting problems
 - [Privacy Policy & Impressum](https://absolutepitchtrainer.app/privacy): what data the app and the website handle
 

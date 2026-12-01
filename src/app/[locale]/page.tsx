@@ -4,6 +4,7 @@ import { APP_STORE_URL, isLocale, LOCALES, HTML_LANG } from "./_dictionaries/con
 import { getDictionary } from "./_dictionaries";
 import Nav from "./_components/Nav";
 import Hero from "./_components/Hero";
+import WhoDidIt from "./_components/WhoDidIt";
 import Features from "./_components/Features";
 import Showcase from "./_components/Showcase";
 import Science from "./_components/Science";
@@ -88,6 +89,7 @@ export default async function LocalePage({ params }: Props) {
       />
       <Nav locale={locale} dict={dict} />
       <Hero locale={locale} dict={dict} />
+      <WhoDidIt locale={locale} dict={dict} />
       <Features dict={dict} />
       <Showcase locale={locale} dict={dict} />
       <Science dict={dict} />

@@ -1,5 +1,5 @@
 import { AppleIcon, ArrowRightIcon } from "./Icons";
-import { APP_STORE_DOWNLOAD_URL } from "../_dictionaries/config";
+import AppStoreLink from "./AppStoreLink";
 import type { Dictionary } from "../_dictionaries/types";
 
 type Props = {
@@ -31,10 +31,7 @@ export default function CTA({ dict }: Props) {
             {dict.cta.body}
           </p>
           <div className="mt-9">
-            <a
-              href={APP_STORE_DOWNLOAD_URL}
-              target="_blank"
-              rel="noopener"
+            <AppStoreLink
               className="gp-btn group inline-flex items-center gap-2.5 rounded-full bg-[var(--color-primary)] px-7 py-4 text-sm sm:text-base font-bold text-white shadow-2xl shadow-[var(--color-primary)]/40 hover:bg-[var(--color-primary-bright)] transition"
             >
               <AppleIcon size={22} />
@@ -43,7 +40,7 @@ export default function CTA({ dict }: Props) {
                 size={18}
                 className="transition group-hover:translate-x-0.5"
               />
-            </a>
+            </AppStoreLink>
           </div>
         </div>
       </div>

@@ -16,6 +16,22 @@ const es: Dictionary = {
     badge: "iPhone · iOS 17+",
     videoPlay: "Reproducir con sonido",
   },
+  whoDidIt: {
+    eyebrow: "Juego gratis en el navegador",
+    title: "Who did it?",
+    sub: "Uno de los cuatro desafina. ¿Lo oyes?",
+    body: "Cuatro sospechosos tocan la misma nota. Toca al culpable antes de quedarte sin corazones.",
+    hearts: "3 corazones",
+    button: "Jugar ahora",
+    meta: "8 casos · 3 corazones · sin descargar",
+    alt: "Cuatro figuras de notas con trombones en un escenario de club, una de ellas desafina",
+    heroLink: "Jugar al test de oído",
+    navLink: "Who did it?",
+  },
+  inApp: {
+    tiktokHint: "Si la App Store no se abre, toca ••• y elige «Abrir en el navegador».",
+    dismiss: "Cerrar",
+  },
   features: {
     eyebrow: "Hecha para oídos reales",
     title: "Todo lo que necesitas. Nada más.",

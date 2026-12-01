@@ -14,6 +14,23 @@ export type Dictionary = {
     badge: string;
     videoPlay: string;
   };
+  whoDidIt: {
+    eyebrow: string;
+    /** The game's name; stays "Who did it?" in every language. */
+    title: string;
+    sub: string;
+    body: string;
+    hearts: string;
+    button: string;
+    meta: string;
+    alt: string;
+    heroLink: string;
+    navLink: string;
+  };
+  inApp: {
+    tiktokHint: string;
+    dismiss: string;
+  };
   features: {
     title: string;
     eyebrow: string;

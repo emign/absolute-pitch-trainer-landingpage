@@ -16,6 +16,22 @@ const en: Dictionary = {
     badge: "iPhone · iOS 17+",
     videoPlay: "Play with sound",
   },
+  whoDidIt: {
+    eyebrow: "Free browser game",
+    title: "Who did it?",
+    sub: "One of the four is out of tune. Can you hear it?",
+    body: "Four suspects play the same note. Tap the culprit before your hearts run out.",
+    hearts: "3 hearts",
+    button: "Play now",
+    meta: "8 cases · 3 hearts · no download",
+    alt: "Four note figures with trombones on a club stage, one of them out of tune",
+    heroLink: "Play the ear test",
+    navLink: "Who did it?",
+  },
+  inApp: {
+    tiktokHint: "If the App Store does not open, tap ••• and choose “Open in browser”.",
+    dismiss: "Close",
+  },
   features: {
     eyebrow: "Built for real ears",
     title: "Everything you need. Nothing you don't.",

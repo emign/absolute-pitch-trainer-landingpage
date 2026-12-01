@@ -8,18 +8,42 @@ const APP_STORE_CAMPAIGN_LINK = (ct: string) =>
   `https://apps.apple.com/app/apple-store/id6762354184?pt=117720297&ct=${ct}&mt=8`;
 const SOCIAL_LINKS = { yt: "youtube", tt: "tiktok", ig: "instagram" };
 
+// TikTok's and Instagram's in-app browsers do not hand a redirect to
+// apps.apple.com over to the App Store. For those user agents /tt and /ig land
+// on the homepage instead (?from= keeps the campaign for the App Store
+// buttons there, see _components/campaign.ts); a real button tap does the hop.
+// Everyone else keeps the plain 307 to the App Store. /yt is unchanged.
+const IN_APP_UA = ".*(BytedanceWebview|musical_ly|TikTok|tiktok|Instagram).*";
+const IN_APP_LINKS = { tt: "tiktok", ig: "instagram" } as const;
+
 const nextConfig: NextConfig = {
   reactStrictMode: true,
   async redirects() {
-    return Object.entries(SOCIAL_LINKS).map(([path, ct]) => ({
+    const inApp = Object.entries(IN_APP_LINKS).map(([path, from]) => ({
+      source: `/${path}`,
+      has: [{ type: "header" as const, key: "user-agent", value: IN_APP_UA }],
+      destination: `/en?from=${from}`,
+      permanent: false,
+    }));
+    const direct = Object.entries(SOCIAL_LINKS).map(([path, ct]) => ({
       source: `/${path}`,
       destination: APP_STORE_CAMPAIGN_LINK(ct),
       permanent: false,
     }));
+    return [
+      ...inApp,
+      ...direct,
+      // The game is public at /who-did-it (rewrite below); one URL only.
+      { source: "/who-did-it.html", destination: "/who-did-it", permanent: true },
+    ];
   },
   // Unlinked test area: static pages in public/test (built in web-test/ of the app repo).
   async rewrites() {
-    return [{ source: "/test/wer-wars", destination: "/test/wer-wars.html" }];
+    return [
+      { source: "/test/wer-wars", destination: "/test/wer-wars.html" },
+      // Browser game "Who did it?": static file public/who-did-it.html.
+      { source: "/who-did-it", destination: "/who-did-it.html" },
+    ];
   },
   async headers() {
     return [

@@ -19,6 +19,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   return [
     ...localePages,
+    // Browser game (static page, English only).
+    { url: `${SITE}/who-did-it`, changeFrequency: "monthly", priority: 0.6 },
     { url: `${SITE}/support`, changeFrequency: "monthly", priority: 0.5 },
     { url: `${SITE}/privacy`, changeFrequency: "yearly", priority: 0.3 },
   ];

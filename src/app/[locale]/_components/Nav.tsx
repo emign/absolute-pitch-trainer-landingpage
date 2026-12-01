@@ -4,7 +4,8 @@ import PaletteSwitcher from "./PaletteSwitcher";
 import PaletteIcon from "./PaletteIcon";
 import { AppleIcon } from "./Icons";
 import type { Locale } from "../_dictionaries/config";
-import { APP_STORE_DOWNLOAD_URL } from "../_dictionaries/config";
+import { WHO_DID_IT_URL } from "../_dictionaries/config";
+import AppStoreLink from "./AppStoreLink";
 import type { Dictionary } from "../_dictionaries/types";
 import { NEW_LABEL } from "./gigSlides";
 
@@ -36,18 +37,24 @@ export default function Nav({ locale, dict }: Props) {
         </Link>
 
         <div className="flex items-center gap-2 sm:gap-3">
+          {/* Only where there is room; on phones the hero link and the teaser carry it. */}
+          <a
+            href={WHO_DID_IT_URL}
+            hrefLang="en"
+            className="hidden lg:inline-flex items-center gap-1.5 px-2 text-sm font-bold text-[var(--color-text)] hover:text-[var(--color-secondary)] transition"
+          >
+            <span aria-hidden className="text-[var(--color-secondary)]">▶</span>
+            {dict.whoDidIt.navLink}
+          </a>
           <PaletteSwitcher label={dict.footer.themeLabel} newLabel={NEW_LABEL[locale]} />
           <LanguageSwitcher current={locale} label={dict.footer.languageLabel} />
-          <a
-            href={APP_STORE_DOWNLOAD_URL}
-            target="_blank"
-            rel="noopener"
+          <AppStoreLink
             className="gp-btn gp-btn--sm flex items-center gap-2 rounded-full bg-[var(--color-primary)] px-4 py-2 text-sm font-bold text-white hover:bg-[var(--color-primary-bright)] transition shadow-lg shadow-[var(--color-primary)]/30"
           >
             <AppleIcon size={18} />
             <span className="hidden sm:inline">{dict.nav.download}</span>
             <span className="sm:hidden">{dict.nav.appStore}</span>
-          </a>
+          </AppStoreLink>
         </div>
       </div>
     </header>

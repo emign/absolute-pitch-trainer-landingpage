@@ -16,6 +16,22 @@ const fr: Dictionary = {
     badge: "iPhone · iOS 17+",
     videoPlay: "Lire avec le son",
   },
+  whoDidIt: {
+    eyebrow: "Jeu gratuit dans le navigateur",
+    title: "Who did it?",
+    sub: "L'un des quatre joue faux. Tu l'entends ?",
+    body: "Quatre suspects jouent la même note. Touche le coupable avant de perdre tous tes cœurs.",
+    hearts: "3 cœurs",
+    button: "Jouer maintenant",
+    meta: "8 affaires · 3 cœurs · sans téléchargement",
+    alt: "Quatre personnages en forme de note avec des trombones sur une scène de club, l'un d'eux joue faux",
+    heroLink: "Jouer au test d'oreille",
+    navLink: "Who did it?",
+  },
+  inApp: {
+    tiktokHint: "Si l'App Store ne s'ouvre pas, touche ••• puis choisis « Ouvrir dans le navigateur ».",
+    dismiss: "Fermer",
+  },
   features: {
     eyebrow: "Pour de vraies oreilles",
     title: "Tout ce qu'il te faut. Rien de superflu.",

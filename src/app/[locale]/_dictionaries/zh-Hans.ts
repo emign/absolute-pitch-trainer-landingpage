@@ -16,6 +16,22 @@ const zhHans: Dictionary = {
     badge: "iPhone · iOS 17+",
     videoPlay: "播放（有声）",
   },
+  whoDidIt: {
+    eyebrow: "免费网页小游戏",
+    title: "Who did it?",
+    sub: "四个人里有一个跑调了。你能听出来吗?",
+    body: "四名嫌疑人演奏同一个音。在爱心用完之前,点出那个跑调的犯人。",
+    hearts: "3颗爱心",
+    button: "马上开玩",
+    meta: "8个案件 · 3颗爱心 · 无需下载",
+    alt: "俱乐部舞台上拿着长号的四个音符角色,其中一个跑调了",
+    heroLink: "玩听音小测试",
+    navLink: "Who did it?",
+  },
+  inApp: {
+    tiktokHint: "如果 App Store 没有打开,请点击 •••,然后选择“在浏览器中打开”。",
+    dismiss: "关闭",
+  },
   features: {
     eyebrow: "为真正的耳朵而设计",
     title: "你需要的一切。多余的一概没有。",
