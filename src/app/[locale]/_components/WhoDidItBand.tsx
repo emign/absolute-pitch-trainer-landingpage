@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { WHO_DID_IT_URL } from "../_dictionaries/config";
+import GameLink from "./GameLink";
 import type { Dictionary } from "../_dictionaries/types";
 
 type Props = { dict: Dictionary };
@@ -13,7 +13,7 @@ type Props = { dict: Dictionary };
 export default function WhoDidItBand({ dict }: Props) {
   const t = dict.whoDidIt;
   return (
-    <a href={WHO_DID_IT_URL} hrefLang="en" className="wb group">
+    <GameLink className="wb group">
       <span className="wb-shot">
         <Image
           src="/who-did-it-band.jpg"
@@ -36,6 +36,6 @@ export default function WhoDidItBand({ dict }: Props) {
         </svg>
         <span>{t.button}</span>
       </span>
-    </a>
+    </GameLink>
   );
 }

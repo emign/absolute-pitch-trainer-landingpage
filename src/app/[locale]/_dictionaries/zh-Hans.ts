@@ -40,6 +40,11 @@ const zhHans: Dictionary = {
     close: "关闭",
     fieldLabel: "要复制的文字",
     linkHint: "或者复制链接，在 Safari 中打开。",
+    ttHold: "在此长按",
+    ttHoldSub: "点击“打开链接”，然后在那里点击 App Store",
+    ttNudge: "不要轻点：请长按，然后点击“打开链接”",
+    ttAlt: "或点击右上角的{k}，选择{b}“在浏览器中打开”{/b}，再点 App Store。",
+    ttOr: "或",
   },
   features: {
     eyebrow: "为真正的耳朵而设计",

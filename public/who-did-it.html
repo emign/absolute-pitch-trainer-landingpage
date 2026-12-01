@@ -140,6 +140,31 @@ button.primary.vbad:disabled{background:var(--red);color:var(--cream);border:3px
 .stsrch b{min-width:0;color:var(--ink);font-weight:800;font-size:clamp(17px,5.6vw,22px);line-height:1.08;letter-spacing:.02em;text-transform:uppercase;-webkit-user-select:all;user-select:all}
 .stman{display:grid;gap:6px;font-size:12.5px;font-weight:700;line-height:1.3}
 .stman input{width:100%;height:48px;padding:0 10px;font:700 16px/1 "Futura","Avenir Next Condensed","Trebuchet MS",system-ui,sans-serif;color:var(--ink);background:#fff;border:3px solid var(--ink);border-radius:8px;-webkit-user-select:text;user-select:text}
+#stov.tt,#stov.tt .shcard{-webkit-user-select:text;user-select:text}
+.shcard.tt{gap:9px;padding-top:12px;padding-bottom:13px}
+.shcard.tt .stwhy{margin:-2px 0 0}
+.sthold{display:block;color:var(--ink);background:var(--acc);border:4px solid var(--ink);border-radius:8px;box-shadow:5px 6px 0 #ff5a9c,5px 6px 0 2px var(--ink);text-decoration:none;-webkit-touch-callout:default;-webkit-user-select:text;user-select:text;touch-action:manipulation;rotate:.6deg}
+.sthold-in{display:flex;align-items:center;gap:10px;padding:8px 10px 8px 6px}
+.sthold.nudged .sthold-in{animation:stwig .45s ease both}
+.sthold.nudged .sthold-s{font-weight:800}
+@keyframes stwig{15%{transform:translateX(-7px) rotate(-1deg)}35%{transform:translateX(6px) rotate(1deg)}55%{transform:translateX(-4px)}75%{transform:translateX(3px)}}
+.stfinger{position:relative;flex:none;width:60px;height:60px;display:grid;place-items:center;color:var(--ink)}
+.stfinger svg{position:relative;z-index:1;rotate:-8deg;filter:drop-shadow(2px 2px 0 rgba(0,0,0,.3))}
+.string{position:absolute;left:50%;top:14%;width:38px;height:38px;margin-left:-25px;border-radius:50%;border:3px solid var(--ink);opacity:.9;animation:stpulse 1.3s ease-out infinite}
+@keyframes stpulse{from{transform:scale(.5);opacity:.95}to{transform:scale(1.5);opacity:0}}
+.sthold-t{display:grid;gap:3px;min-width:0}
+.sthold-t b{font-size:clamp(20px,6.2vw,25px);font-weight:800;letter-spacing:.03em;text-transform:uppercase;line-height:1.02}
+.sthold-s{font-size:13.5px;font-weight:700;line-height:1.25;letter-spacing:.01em}
+.stalt{margin:0;font-size:13.5px;font-weight:700;line-height:1.5}
+.stkey{display:inline-block;padding:0 7px 1px;margin:0 1px;background:#fff;border:2px solid var(--ink);border-bottom-width:4px;border-radius:6px;box-shadow:2px 2px 0 #ff5a9c;font:800 .95em/1.1 inherit;letter-spacing:.06em}
+.stor{display:flex;align-items:center;gap:10px;font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;opacity:.75}
+.stor:before,.stor:after{content:"";flex:1;border-top:2px dashed currentColor;opacity:.5}
+.stsrch.mini{margin-top:0;gap:8px;padding:5px 9px}
+.stsrch.mini img{width:30px;height:30px;border-radius:7px}
+.stsrch.mini b{font-size:clamp(15px,4.8vw,19px)}
+.shcard.tt .shov-btns>*{height:44px;font-size:13px}
+.shcard.tt .shst{margin:-5px 0 -4px}
+@media (prefers-reduced-motion:reduce){.string,.sthold.nudged .sthold-in{animation:none}.string{transform:scale(1.1);opacity:.8}}
 .shov-btns>.on{background:var(--green);box-shadow:0 4px 0 #2f7a4c}
 .shcard :focus-visible{outline:3px solid #1c64ff;outline-offset:2px}
 .shst{min-height:15px;margin:-4px 0 -3px;text-align:center;font-size:12.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#1f7a45}
@@ -1070,13 +1095,21 @@ let REFHOST="";try{REFHOST=document.referrer?new URL(document.referrer).hostname
 const IOS_WV=/iPhone|iPad|iPod/.test(UA)&&/AppleWebKit/.test(UA)&&!/Safari\//.test(UA);
 const TT_REF=/^([a-z0-9-]+\.)*tiktoklinksafety\.(eu|com)$/.test(REFHOST)||/(^|\.)tiktok\.com$/.test(REFHOST);
 const TT_UA=/BytedanceWebview|ByteLocale|ByteFullLocale|musical_ly|TikTok|trill_/i.test(UA);
-const TT_WV=TT_UA||(TT_REF&&IOS_WV);
+/* ?from= (set by the landing page links and by replaceState below) names the source; allowlist only. In real Safari ?from=tiktok changes the count, never the behaviour. */
+let FROM="";try{FROM=new URLSearchParams(location.search).get("from")||""}catch(e){}
+const TT_WV=TT_UA||((TT_REF||FROM==="tiktok")&&IOS_WV);
 function storeCT(){
+  if(FROM==="tiktok")return"game_tiktok";
+  if(FROM==="instagram")return"game_instagram";
   if(TT_UA||TT_REF)return"game_tiktok";
   if(/Instagram/i.test(UA))return"game_instagram";
   if(/(^|\.)(youtube\.com|youtu\.be)$/i.test(REFHOST))return"game_youtube";
   return"game";
 }
+/* In TikTok's browser keep ?from=tiktok in the address bar, so "Open in browser" / "Open link" hands it to Safari (history.state passed through). */
+if(TT_WV&&!FROM){try{const u=new URL(location.href);u.searchParams.set("from","tiktok");history.replaceState(history.state,"",u.pathname+u.search+u.hash);FROM="tiktok"}catch(e){}
+  const hl=document.getElementById("home");if(hl)hl.setAttribute("href","/en?from=tiktok")}
+else if(TT_WV){const hl=document.getElementById("home");if(hl)hl.setAttribute("href","/en?from=tiktok")}
 storeEl.href=`https://apps.apple.com/app/apple-store/id6762354184?pt=117720297&ct=${storeCT()}&mt=8`;
 storeEl.addEventListener("click",e=>{if(!G.armed)e.preventDefault()});
 /* Inside TikTok the button cannot be a link: it opens a card that says how to find the app. Other iOS webviews keep the link;
@@ -1213,21 +1246,34 @@ ${SHR.url?`<img class="shimg" alt="" draggable="false">`:""}
 /* "Get the app" card: same overlay look as the share card */
 const SITE_HOME="https://www.absolutepitchtrainer.app";
 let stov=null,stFrom=null;
-function storeLinkText(){const c=storeCT();return`${SITE_HOME}/en${c==="game_tiktok"?"?from=tiktok":c==="game_instagram"?"?from=instagram":""}`}
+function storeLinkText(){const c=TT_WV?"game_tiktok":storeCT();return`${SITE_HOME}/en${c==="game_tiktok"?"?from=tiktok":c==="game_instagram"?"?from=instagram":""}`}
 function openStore(from){
   if(stov||shov)return;
   stFrom=from||document.activeElement;
   const ttish=TT_WV||storeCT()==="game_tiktok";
   const el=document.createElement("div");el.id="stov";el.setAttribute("role","dialog");el.setAttribute("aria-modal","true");el.setAttribute("aria-labelledby","stov-t");
   const LINK=storeLinkText(),NAME="Absolute Pitch Trainer";
-  el.innerHTML=`<div class="shcard"><h2 id="stov-t">Get the app</h2>
-<button type="button" class="shx" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
+  const tt=TT_WV;
+  const X='<button type="button" class="shx" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button>';
+  const SRCH=`<div class="stsrch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg><img src="/app-icons/gig-poster.png" alt="" width="38" height="38" draggable="false"><b>${NAME}</b></div>`;
+  const BTNS='<div class="shst" role="status" aria-live="polite"></div><div class="shov-btns"><button type="button" class="cname">Copy name</button><button type="button" class="alt clink">Copy link</button></div>';
+  if(tt){
+    el.classList.add("tt");
+    el.innerHTML=`<div class="shcard tt"><h2 id="stov-t">Get the app</h2>${X}
+<p class="stwhy">TikTok blocks App Store links.</p>
+<a class="sthold" href="${LINK}"><span class="sthold-in"><span class="stfinger" aria-hidden="true"><span class="string"></span><svg viewBox="0 0 48 56" width="44" height="52"><path d="M16 29V10.5a5 5 0 0 1 10 0V24l2.2-.7a4.2 4.2 0 0 1 5 2.4l.4.9 1.6-.4a4.2 4.2 0 0 1 4.800 2.700l.5 1.5 1.200-.2a4.200 4.200 0 0 1 4.700 4.100V41c0 7.500-5.500 13-13 13h-6.500c-5 0-8-2-10.800-6.200L6 38.600a3.800 3.800 0 0 1 6.200-4.400L16 38.600z" fill="#fff" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/></svg></span><span class="sthold-t"><b>Press and hold here</b><span class="sthold-s" role="status" aria-live="polite">then \u201cOpen link\u201d, then tap App Store there</span></span></span></a>
+<p class="stalt">Or tap <kbd class="stkey" aria-label="three dots">\u2022\u2022\u2022</kbd> at the top right, then <b>\u201cOpen in browser\u201d</b>, then App Store.</p>
+<div class="stor" aria-hidden="true"><span>or</span></div>
+<div class="stsrch mini"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg><img src="/app-icons/gig-poster.png" alt="" width="30" height="30" draggable="false"><b>${NAME}</b></div>
+${BTNS}</div>`;
+  }else{
+  el.innerHTML=`<div class="shcard"><h2 id="stov-t">Get the app</h2>${X}
 <p class="stwhy">${ttish?"TikTok blocks App Store links.":"This browser could not open the App Store."}</p>
 <ol class="ststeps"><li><span class="n" aria-hidden="true">1</span><div>Open the App Store on your iPhone.</div></li>
-<li><span class="n" aria-hidden="true">2</span><div>Search for<div class="stsrch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg><img src="/app-icons/gig-poster.png" alt="" width="38" height="38" draggable="false"><b>${NAME}</b></div></div></li></ol>
-<div class="shst" role="status" aria-live="polite"></div>
-<div class="shov-btns"><button type="button" class="cname">Copy name</button><button type="button" class="alt clink">Copy link</button></div>
+<li><span class="n" aria-hidden="true">2</span><div>Search for${SRCH}</div></li></ol>
+${BTNS}
 <p class="shhint">Or copy the link and open it in Safari.</p></div>`;
+  }
   document.body.appendChild(el);stov=el;
   const img=el.querySelector(".stsrch img");img.addEventListener("error",()=>{img.style.display="none"});
   const st=el.querySelector(".shst"),card=el.querySelector(".shcard");let tm=0;
@@ -1249,10 +1295,13 @@ function openStore(from){
     else{
       const m=document.createElement("label");m.className="stman";m.innerHTML=`<span>Press and hold the text, then tap Copy.</span><input type="text" readonly aria-label="Text to copy">`;
       const inp=m.querySelector("input");inp.value=txt;inp.addEventListener("focus",()=>inp.select());
-      el.querySelector(".shhint").replaceWith(m);try{inp.focus();inp.select()}catch(e){}
+      const hh=el.querySelector(".shhint");if(hh)hh.replaceWith(m);else el.querySelector(".shov-btns").after(m);try{inp.focus();inp.select()}catch(e){}
       say2("");
     }
   };
+  const hold=el.querySelector(".sthold");
+  if(hold){const hs=hold.querySelector(".sthold-s");
+    hold.addEventListener("click",e=>{e.preventDefault();hold.classList.remove("nudged");void hold.offsetWidth;hold.classList.add("nudged");hs.textContent="Don\u2019t tap: press and hold, then tap \u201cOpen link\u201d"})}
   const cn=el.querySelector(".cname"),cl=el.querySelector(".clink");
   cn.addEventListener("click",()=>doCopy(cn,NAME,"Copy name"));
   cl.addEventListener("click",()=>doCopy(cl,LINK,"Copy link"));
@@ -1267,7 +1316,7 @@ function openStore(from){
     else if(!e.shiftKey&&(document.activeElement===z||!el.contains(document.activeElement))){e.preventDefault();a.focus()}
   });
   try{appEl.inert=true}catch(e){}
-  cn.focus();
+  (hold||cn).focus();
   say("Get the app. Search the App Store for Absolute Pitch Trainer, or copy the name or the link.");
 }
 function closeStore(){

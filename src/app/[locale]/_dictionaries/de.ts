@@ -40,6 +40,11 @@ const de: Dictionary = {
     close: "Schließen",
     fieldLabel: "Text zum Kopieren",
     linkHint: "Oder kopiere den Link und öffne ihn in Safari.",
+    ttHold: "Gedrückt halten",
+    ttHoldSub: "dann „Link öffnen“, dort App Store tippen",
+    ttNudge: "Nicht tippen: gedrückt halten, dann „Link öffnen“ tippen",
+    ttAlt: "Oder tippe oben rechts auf {k}, dann {b}„Im Browser öffnen“{/b}, dann App Store.",
+    ttOr: "oder",
   },
   features: {
     eyebrow: "Für echte Ohren",

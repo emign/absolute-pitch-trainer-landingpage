@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { WHO_DID_IT_URL } from "../_dictionaries/config";
+import GameLink from "./GameLink";
 import type { Dictionary } from "../_dictionaries/types";
 import { NEW_LABEL } from "./gigSlides";
 import type { Locale } from "../_dictionaries/config";
@@ -52,16 +52,14 @@ export default function WhoDidIt({ locale, dict }: Props) {
           </p>
 
           <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-4">
-            <a
-              href={WHO_DID_IT_URL}
-              hrefLang="en"
+            <GameLink
               className="gp-btn gp-teaser-play inline-flex items-center gap-2.5 rounded-full bg-[var(--color-primary)] px-6 py-3.5 text-sm font-bold text-white shadow-2xl shadow-[var(--color-primary)]/40 transition after:absolute after:inset-0 after:z-10 after:content-[''] hover:bg-[var(--color-primary-bright)] sm:text-base"
             >
               <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden>
                 <path d="M3.5 1.8v12.400a.6.6 0 0 0 .92.5l9.6-6.2a.6.6 0 0 0 0-1L4.42 1.3a.6.6 0 0 0-.92.5Z" />
               </svg>
               <span>{t.button}</span>
-            </a>
+            </GameLink>
             <div className="flex items-center gap-3">
               <span className="gp-hearts flex gap-1" role="img" aria-label={t.hearts}>
                 <Heart className="gp-heart h-7 w-7" />

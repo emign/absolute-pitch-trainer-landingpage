@@ -39,6 +39,12 @@ export type Dictionary = {
     close: string;
     fieldLabel: string;
     linkHint: string;
+    /** TikTok card: ttAlt: {k} is the ••• key cap, {b}…{/b} bold. */
+    ttHold: string;
+    ttHoldSub: string;
+    ttNudge: string;
+    ttAlt: string;
+    ttOr: string;
   };
   features: {
     title: string;

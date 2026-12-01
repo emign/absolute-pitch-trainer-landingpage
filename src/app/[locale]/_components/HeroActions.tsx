@@ -1,7 +1,7 @@
 "use client";
 
 import { AppleIcon, ArrowRightIcon } from "./Icons";
-import { WHO_DID_IT_URL } from "../_dictionaries/config";
+import GameLink from "./GameLink";
 import AppStoreLink from "./AppStoreLink";
 import { useCampaign } from "./campaign";
 
@@ -35,11 +35,11 @@ export default function HeroActions({ cta, secondary, play }: Props) {
   return (
     <div className="mt-5 sm:mt-7 flex flex-wrap items-center gap-x-5 gap-y-3 sm:gap-x-6">
       {tiktokWebview ? (
-        <a href={WHO_DID_IT_URL} hrefLang="en" className={PRIMARY}>
+        <GameLink className={PRIMARY}>
           <PlayGlyph size={16} />
           <span>{play}</span>
           <ArrowRightIcon size={18} className="transition group-hover:translate-x-0.5" />
-        </a>
+        </GameLink>
       ) : null}
       <AppStoreLink className={tiktokWebview ? QUIET : PRIMARY}>
         <AppleIcon size={20} />

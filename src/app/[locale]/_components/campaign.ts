@@ -1,6 +1,8 @@
 "use client";
 
-import { useSyncExternalStore } from "react";
+import { useEffect, useSyncExternalStore } from "react";
+import { usePathname } from "next/navigation";
+import { WHO_DID_IT_URL } from "../_dictionaries/config";
 import type { Campaign } from "../_dictionaries/config";
 
 // Where did this visit come from? The pages are static, so the server always
@@ -58,7 +60,8 @@ function detect(): State {
       : INSTAGRAM_UA.test(ua) || hostIs(host, "instagram.com")
         ? "instagram"
         : "website");
-  return { ct, tiktokWebview: tiktokUa || (tiktokReferrer && webview), webview };
+  // ?from=tiktok counts like the referrer, but only in an iOS webview: real Safari with the param is a normal visit.
+  return { ct, tiktokWebview: tiktokUa || ((tiktokReferrer || from === "tiktok") && webview), webview };
 }
 
 // ---- tiny external store (campaign state + the open card) ----
@@ -127,4 +130,32 @@ export function armStoreNet(opener: HTMLElement | null) {
     stop();
     if (!left && document.visibilityState === "visible") openStoreCard(opener);
   }, 1500);
+}
+
+/**
+ * Inside TikTok's in-app browser, keep ?from=tiktok in the address bar (path, hash and other
+ * params untouched, history.state passed through so Next's router state stays intact). "Open in
+ * browser" and "Open link" hand that URL to Safari, which then counts the visit as TikTok.
+ * Runs again after every client-side navigation (language switch).
+ */
+export function useKeepTikTokSource() {
+  const { tiktokWebview } = useCampaign();
+  const pathname = usePathname();
+  useEffect(() => {
+    if (!tiktokWebview) return;
+    try {
+      const u = new URL(window.location.href);
+      if (u.searchParams.has("from")) return;
+      u.searchParams.set("from", "tiktok");
+      window.history.replaceState(window.history.state, "", u.pathname + u.search + u.hash);
+    } catch {
+      /* ignore */
+    }
+  }, [tiktokWebview, pathname]);
+}
+
+/** Link to the game: in TikTok's in-app browser it carries ?from=tiktok so the game knows where the visit comes from. */
+export function useGameHref(): string {
+  const { tiktokWebview } = useCampaign();
+  return tiktokWebview ? `${WHO_DID_IT_URL}?from=tiktok` : WHO_DID_IT_URL;
 }

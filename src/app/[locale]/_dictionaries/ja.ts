@@ -40,6 +40,11 @@ const ja: Dictionary = {
     close: "閉じる",
     fieldLabel: "コピーするテキスト",
     linkHint: "または、リンクをコピーしてSafariで開いてください。",
+    ttHold: "ここを長押し",
+    ttHoldSub: "「リンクを開く」をタップ、開いたらApp Storeをタップ",
+    ttNudge: "タップではなく長押しして、「リンクを開く」をタップ",
+    ttAlt: "または右上の{k}をタップ →{b}「ブラウザで開く」{/b}→ App Store。",
+    ttOr: "または",
   },
   features: {
     eyebrow: "本物の耳のために",

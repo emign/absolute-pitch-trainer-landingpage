@@ -970,3 +970,84 @@ html:not([data-palette="gig-poster"]) .gp-teaser-title { color: var(--color-text
 [data-palette="gig-poster"] .sc-hint { color: #4d3c58; }
 [data-palette="gig-poster"] .sc-manual input { border: 3px solid var(--gp-ink); border-radius: 10px; }
 [data-palette="gig-poster"] .sc-card :focus-visible { outline-color: #1c64ff; }
+
+/* TikTok variant: one big press-and-hold link first, the ••• route second, copy buttons last. */
+.sc-card--tt { gap: 0.75rem; padding-top: 1.15rem; padding-bottom: 1.05rem; }
+.sc-card--tt .sc-title { font-size: clamp(1.7rem, 7.6vw, 2.1rem); }
+.sc-hold {
+  display: block;
+  border-radius: 1.1rem;
+  border: 2px solid var(--color-text);
+  background: var(--color-primary);
+  color: #fff;
+  text-decoration: none;
+  box-shadow: 0 5px 0 rgba(0, 0, 0, 0.45);
+  /* the native press-and-hold menu ("Open link") must work here */
+  -webkit-touch-callout: default;
+  -webkit-user-select: auto;
+  user-select: auto;
+  touch-action: manipulation;
+}
+.sc-hold-in { display: flex; align-items: center; gap: 0.8rem; padding: 0.7rem 0.9rem 0.7rem 0.6rem; }
+.sc-hold.is-nudged .sc-hold-in { animation: sc-wig 0.45s ease both; }
+.sc-hold.is-nudged .sc-hold-s { font-weight: 800; }
+@keyframes sc-wig { 15% { transform: translateX(-7px) rotate(-1deg); } 35% { transform: translateX(6px) rotate(1deg); } 55% { transform: translateX(-4px); } 75% { transform: translateX(3px); } }
+.sc-finger { position: relative; flex: none; display: grid; place-items: center; width: 3.9rem; height: 3.9rem; color: #1b1522; }
+.sc-finger svg { position: relative; z-index: 1; rotate: -8deg; filter: drop-shadow(2px 2px 0 rgba(0, 0, 0, 0.35)); }
+.sc-ring {
+  position: absolute;
+  left: 50%;
+  top: 14%;
+  width: 2.4rem;
+  height: 2.4rem;
+  margin-left: -1.55rem;
+  border-radius: 9999px;
+  border: 3px solid #fff;
+  opacity: 0.9;
+  animation: sc-pulse 1.3s ease-out infinite;
+}
+@keyframes sc-pulse { from { transform: scale(0.5); opacity: 0.95; } to { transform: scale(1.5); opacity: 0; } }
+.sc-hold-t { display: grid; gap: 0.2rem; min-width: 0; }
+.sc-hold-t strong { font-size: clamp(1.25rem, 6.2vw, 1.55rem); font-weight: 800; line-height: 1.05; }
+.sc-hold-s { font-size: 0.93rem; font-weight: 600; line-height: 1.25; opacity: 0.96; }
+.sc-alt { margin: 0; font-size: 0.93rem; font-weight: 600; line-height: 1.45; }
+.sc-alt strong { font-weight: 800; }
+.sc-key {
+  display: inline-block;
+  padding: 0 0.45rem 0.05rem;
+  margin: 0 0.1rem;
+  border: 2px solid var(--color-text);
+  border-bottom-width: 4px;
+  border-radius: 0.5rem;
+  background: var(--color-bg-lift);
+  color: var(--color-text);
+  font: 800 0.95em/1.1 var(--font-sans);
+  letter-spacing: 0.06em;
+}
+.sc-or { display: flex; align-items: center; gap: 0.7rem; margin: 0; color: var(--color-text-muted); font-size: 0.8rem; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; }
+.sc-or::before, .sc-or::after { content: ""; flex: 1; height: 0; border-top: 2px dashed currentColor; opacity: 0.5; }
+.sc-search--mini { margin-top: 0; gap: 0.5rem; padding: 0.35rem 0.7rem 0.35rem 0.55rem; border-radius: 0.8rem; }
+.sc-search--mini .sc-icon { width: 2rem; height: 2rem; }
+.sc-search--mini .sc-name { font-size: clamp(1rem, 4.8vw, 1.2rem); }
+.sc-card--tt .sc-btns { margin-top: 0; }
+.sc-card--tt .sc-btn { font-size: 0.9rem; }
+@media (prefers-reduced-motion: reduce) {
+  .sc-ring, .sc-hold.is-nudged .sc-hold-in { animation: none; }
+  .sc-ring { transform: scale(1.1); opacity: 0.8; }
+}
+[data-palette="gig-poster"] .sc-hold {
+  background: var(--gp-yellow);
+  color: var(--gp-ink);
+  border: 4px solid var(--gp-ink);
+  border-radius: 8px;
+  box-shadow: 5px 6px 0 var(--gp-pink), 5px 6px 0 2px var(--gp-ink);
+  rotate: 0.6deg;
+}
+[data-palette="gig-poster"] .sc-hold-t strong { font-family: var(--font-poster); font-weight: 400; text-transform: uppercase; font-size: clamp(1.45rem, 7vw, 1.85rem); letter-spacing: 0.01em; }
+[data-palette="gig-poster"] .sc-hold-s { font-family: var(--font-slab); font-weight: 700; }
+[data-palette="gig-poster"] .sc-ring { border-color: var(--gp-ink); }
+[data-palette="gig-poster"] .sc-alt { font-family: var(--font-slab); color: var(--gp-ink); font-size: 0.95rem; font-weight: 700; }
+[data-palette="gig-poster"] .sc-key { background: #fff; border-color: var(--gp-ink); color: var(--gp-ink); border-radius: 6px; box-shadow: 2px 2px 0 var(--gp-pink); }
+[data-palette="gig-poster"] .sc-or { color: var(--gp-ink); }
+[data-palette="gig-poster"] .sc-search--mini { border-width: 2.5px; box-shadow: 3px 3px 0 var(--gp-turq), 3px 3px 0 2px var(--gp-ink); }
+[data-palette="gig-poster"] .sc-search--mini .sc-name { font-size: clamp(1rem, 4.8vw, 1.25rem); }

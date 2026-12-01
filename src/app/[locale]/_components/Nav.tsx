@@ -4,7 +4,7 @@ import PaletteSwitcher from "./PaletteSwitcher";
 import PaletteIcon from "./PaletteIcon";
 import { AppleIcon } from "./Icons";
 import type { Locale } from "../_dictionaries/config";
-import { WHO_DID_IT_URL } from "../_dictionaries/config";
+import GameLink from "./GameLink";
 import AppStoreLink from "./AppStoreLink";
 import type { Dictionary } from "../_dictionaries/types";
 import { NEW_LABEL } from "./gigSlides";
@@ -38,14 +38,12 @@ export default function Nav({ locale, dict }: Props) {
 
         <div className="flex items-center gap-2 sm:gap-3">
           {/* Only where there is room; on phones the hero link and the teaser carry it. */}
-          <a
-            href={WHO_DID_IT_URL}
-            hrefLang="en"
+          <GameLink
             className="hidden lg:inline-flex items-center gap-1.5 px-2 text-sm font-bold text-[var(--color-text)] hover:text-[var(--color-secondary)] transition"
           >
             <span aria-hidden className="text-[var(--color-secondary)]">▶</span>
             {dict.whoDidIt.navLink}
-          </a>
+          </GameLink>
           <PaletteSwitcher label={dict.footer.themeLabel} newLabel={NEW_LABEL[locale]} />
           <LanguageSwitcher current={locale} label={dict.footer.languageLabel} />
           <AppStoreLink

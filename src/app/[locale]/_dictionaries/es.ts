@@ -40,6 +40,11 @@ const es: Dictionary = {
     close: "Cerrar",
     fieldLabel: "Texto para copiar",
     linkHint: "O copia el enlace y ábrelo en Safari.",
+    ttHold: "Mantén pulsado aquí",
+    ttHoldSub: "luego «Abrir enlace» y toca App Store allí",
+    ttNudge: "No toques: mantén pulsado y luego toca «Abrir enlace»",
+    ttAlt: "O toca {k} arriba a la derecha, luego {b}«Abrir en el navegador»{/b} y App Store.",
+    ttOr: "o",
   },
   features: {
     eyebrow: "Hecha para oídos reales",
