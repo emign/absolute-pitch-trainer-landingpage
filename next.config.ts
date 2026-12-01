@@ -13,7 +13,7 @@ const SOCIAL_LINKS = { yt: "youtube", tt: "tiktok", ig: "instagram" };
 // on the homepage instead (?from= keeps the campaign for the App Store
 // buttons there, see _components/campaign.ts); a real button tap does the hop.
 // Everyone else keeps the plain 307 to the App Store. /yt is unchanged.
-const IN_APP_UA = ".*(BytedanceWebview|musical_ly|TikTok|tiktok|Instagram).*";
+const IN_APP_UA = ".*(BytedanceWebview|ByteLocale|ByteFullLocale|musical_ly|TikTok|tiktok|trill_|Instagram).*";
 const IN_APP_LINKS = { tt: "tiktok", ig: "instagram" } as const;
 
 const nextConfig: NextConfig = {
@@ -35,13 +35,14 @@ const nextConfig: NextConfig = {
       ...direct,
       // The game is public at /who-did-it (rewrite below); one URL only.
       { source: "/who-did-it.html", destination: "/who-did-it", permanent: true },
+      // Former diagnosis page; the TikTok profile link may still point here.
+      { source: "/test/tt", destination: "/en?from=tiktok", permanent: false },
     ];
   },
   // Unlinked test area: static pages in public/test (built in web-test/ of the app repo).
   async rewrites() {
     return [
       { source: "/test/wer-wars", destination: "/test/wer-wars.html" },
-      { source: "/test/tt", destination: "/test/tt.html" },
       // Browser game "Who did it?": static file public/who-did-it.html.
       { source: "/who-did-it", destination: "/who-did-it.html" },
     ];

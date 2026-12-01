@@ -28,9 +28,19 @@ const fr: Dictionary = {
     heroLink: "Jouer au test d'oreille",
     navLink: "Who did it?",
   },
-  inApp: {
-    tiktokHint: "Si l'App Store ne s'ouvre pas, touche ••• puis choisis « Ouvrir dans le navigateur ».",
-    dismiss: "Fermer",
+  storeCard: {
+    title: "Récupère l'app",
+    blockedTikTok: "TikTok bloque les liens vers l'App Store.",
+    blockedOther: "Ce navigateur n'a pas pu ouvrir l'App Store.",
+    step1: "Ouvre l'App Store sur ton iPhone.",
+    step2: "Cherche",
+    copyName: "Copier le nom",
+    copyLink: "Copier le lien",
+    copied: "Copié",
+    manual: "Maintiens le texte appuyé, puis choisis Copier.",
+    close: "Fermer",
+    fieldLabel: "Texte à copier",
+    linkHint: "Ou copie le lien et ouvre-le dans Safari.",
   },
   features: {
     eyebrow: "Pour de vraies oreilles",

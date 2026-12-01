@@ -11,6 +11,7 @@ import Science from "./_components/Science";
 import FAQ from "./_components/FAQ";
 import CTA from "./_components/CTA";
 import Footer from "./_components/Footer";
+import StoreCard from "./_components/StoreCard";
 import ConsentAndAnalytics from "./_components/ConsentAndAnalytics";
 
 export async function generateStaticParams() {
@@ -96,6 +97,7 @@ export default async function LocalePage({ params }: Props) {
       <FAQ dict={dict} />
       <CTA dict={dict} />
       <Footer locale={locale} dict={dict} />
+      <StoreCard locale={locale} strings={dict.storeCard} />
       <ConsentAndAnalytics dict={dict} />
     </main>
   );

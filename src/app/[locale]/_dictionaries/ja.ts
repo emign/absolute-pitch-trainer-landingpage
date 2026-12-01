@@ -28,9 +28,19 @@ const ja: Dictionary = {
     heroLink: "耳のテストで遊ぶ",
     navLink: "Who did it?",
   },
-  inApp: {
-    tiktokHint: "App Storeが開かないときは、「•••」をタップして「ブラウザで開く」を選んでください。",
-    dismiss: "閉じる",
+  storeCard: {
+    title: "アプリを入手",
+    blockedTikTok: "TikTokはApp Storeのリンクをブロックします。",
+    blockedOther: "このブラウザではApp Storeを開けませんでした。",
+    step1: "iPhoneでApp Storeを開く",
+    step2: "次の名前で検索",
+    copyName: "名前をコピー",
+    copyLink: "リンクをコピー",
+    copied: "コピーしました",
+    manual: "テキストを長押しして「コピー」を選んでください。",
+    close: "閉じる",
+    fieldLabel: "コピーするテキスト",
+    linkHint: "または、リンクをコピーしてSafariで開いてください。",
   },
   features: {
     eyebrow: "本物の耳のために",

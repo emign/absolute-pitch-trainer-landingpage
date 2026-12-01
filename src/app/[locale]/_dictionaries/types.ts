@@ -27,9 +27,19 @@ export type Dictionary = {
     heroLink: string;
     navLink: string;
   };
-  inApp: {
-    tiktokHint: string;
-    dismiss: string;
+  storeCard: {
+    title: string;
+    blockedTikTok: string;
+    blockedOther: string;
+    step1: string;
+    step2: string;
+    copyName: string;
+    copyLink: string;
+    copied: string;
+    manual: string;
+    close: string;
+    fieldLabel: string;
+    linkHint: string;
   };
   features: {
     title: string;

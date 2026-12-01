@@ -1,8 +1,7 @@
 import HeroVideo from "./HeroVideo";
-import { AppleIcon, ArrowRightIcon, MusicNoteIcon } from "./Icons";
-import { WHO_DID_IT_URL, type Locale } from "../_dictionaries/config";
-import AppStoreLink from "./AppStoreLink";
-import InAppHint from "./InAppHint";
+import { MusicNoteIcon } from "./Icons";
+import type { Locale } from "../_dictionaries/config";
+import HeroActions from "./HeroActions";
 import type { Dictionary } from "../_dictionaries/types";
 
 type Props = {
@@ -59,37 +58,12 @@ export default function Hero({ dict }: Props) {
             <span aria-hidden>→</span>
           </a>
 
-          <div className="mt-9 flex flex-wrap items-center gap-3 sm:gap-4">
-            <AppStoreLink
-              className="gp-btn pulse-ring group inline-flex items-center gap-2.5 rounded-full bg-[var(--color-primary)] px-6 py-3.5 text-sm sm:text-base font-bold text-white shadow-2xl shadow-[var(--color-primary)]/40 hover:bg-[var(--color-primary-bright)] transition"
-            >
-              <AppleIcon size={20} />
-              <span>{dict.hero.cta}</span>
-              <ArrowRightIcon
-                size={18}
-                className="transition group-hover:translate-x-0.5"
-              />
-            </AppStoreLink>
-            <a
-              href="#features"
-              className="gp-btn gp-btn--quiet inline-flex items-center gap-1.5 rounded-full border border-[var(--color-rule)] px-5 py-3.5 text-sm font-semibold text-[var(--color-text)] hover:bg-[var(--color-surface)] transition"
-            >
-              {dict.hero.secondary}
-            </a>
-          </div>
-
-          <InAppHint text={dict.inApp.tiktokHint} dismissLabel={dict.inApp.dismiss} />
-
-          <a
-            href={WHO_DID_IT_URL}
-            hrefLang="en"
-            className="gp-btn gp-btn--sm gp-btn--quiet mt-5 inline-flex items-center gap-2 rounded-full border border-[var(--color-rule)] px-4 py-2 text-sm font-semibold text-[var(--color-text)] transition hover:bg-[var(--color-surface)]"
-          >
-            <svg width="12" height="12" viewBox="0 0 16 16" fill="currentColor" aria-hidden>
-              <path d="M3.5 1.8v12.4a.6.6 0 0 0 .92.5l9.6-6.2a.6.6 0 0 0 0-1L4.42 1.3a.6.6 0 0 0-.92.5Z" />
-            </svg>
-            {dict.whoDidIt.heroLink}
-          </a>
+          <HeroActions
+            cta={dict.hero.cta}
+            secondary={dict.hero.secondary}
+            play={dict.whoDidIt.button}
+            playLink={dict.whoDidIt.heroLink}
+          />
 
           <div className="mt-8 flex items-center gap-4 text-xs text-[var(--color-text-muted)]">
             <span className="inline-flex items-center gap-1.5">

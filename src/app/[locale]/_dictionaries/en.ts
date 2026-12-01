@@ -28,9 +28,19 @@ const en: Dictionary = {
     heroLink: "Play the ear test",
     navLink: "Who did it?",
   },
-  inApp: {
-    tiktokHint: "If the App Store does not open, tap ••• and choose “Open in browser”.",
-    dismiss: "Close",
+  storeCard: {
+    title: "Get the app",
+    blockedTikTok: "TikTok blocks App Store links.",
+    blockedOther: "This browser could not open the App Store.",
+    step1: "Open the App Store on your iPhone.",
+    step2: "Search for",
+    copyName: "Copy name",
+    copyLink: "Copy link",
+    copied: "Copied",
+    manual: "Press and hold the text, then tap Copy.",
+    close: "Close",
+    fieldLabel: "Text to copy",
+    linkHint: "Or copy the link and open it in Safari.",
   },
   features: {
     eyebrow: "Built for real ears",

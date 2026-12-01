@@ -91,8 +91,8 @@ button.primary.vbad:disabled{background:var(--red);color:var(--cream);border:3px
 #home:focus-visible{outline:3px solid var(--acc);outline-offset:-3px;border-radius:6px}
 #app[data-ph="start"] #home{display:flex}
 /* share overlay */
-#shov{position:fixed;inset:0;z-index:50;display:flex;align-items:center;justify-content:center;padding:max(14px,env(safe-area-inset-top,0px)) max(14px,env(safe-area-inset-right,0px)) max(14px,env(safe-area-inset-bottom,0px)) max(14px,env(safe-area-inset-left,0px));background:rgba(13,6,17,.9);overflow:auto;-webkit-user-select:none;user-select:none}
-#shov[hidden]{display:none}
+#shov,#stov{position:fixed;inset:0;z-index:50;display:flex;align-items:center;justify-content:center;padding:max(14px,env(safe-area-inset-top,0px)) max(14px,env(safe-area-inset-right,0px)) max(14px,env(safe-area-inset-bottom,0px)) max(14px,env(safe-area-inset-left,0px));background:rgba(13,6,17,.9);overflow:auto;-webkit-user-select:none;user-select:none}
+#shov[hidden],#stov[hidden]{display:none}
 .shcard{position:relative;margin:auto;width:min(100%,400px);background:var(--cream);color:var(--ink);border:4px solid var(--ink);border-radius:6px;box-shadow:8px 8px 0 #000;padding:14px 14px 16px;display:grid;gap:11px;animation:shin .22s cubic-bezier(.2,1.4,.4,1) both}
 @keyframes shin{from{transform:scale(.92) rotate(-1deg);opacity:0}}
 .shcard h2{margin:0;font-size:19px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;line-height:1;padding-right:44px}
@@ -108,6 +108,19 @@ button.primary.vbad:disabled{background:var(--red);color:var(--cream);border:3px
 .shov-btns>.alt{background:#fff;box-shadow:0 4px 0 #b9a98a}
 .shov-btns>*:active{transform:translateY(3px);box-shadow:none}
 .shov-btns svg{width:17px;height:17px;flex:none}
+.stwhy{margin:-3px 0 0;font-size:14px;font-weight:800;letter-spacing:.03em;line-height:1.25}
+.ststeps{list-style:none;margin:0;padding:0;display:grid;gap:11px}
+.ststeps li{display:flex;gap:10px;align-items:flex-start;font-size:15px;font-weight:700;line-height:1.25}
+.ststeps .n{flex:none;width:28px;height:28px;display:flex;align-items:center;justify-content:center;background:var(--ink);color:var(--acc);border-radius:7px;box-shadow:2px 2px 0 #ff5a9c;font-weight:800;font-size:15px}
+.ststeps li:nth-child(1) .n{rotate:-4deg}.ststeps li:nth-child(2) .n{rotate:3deg}
+.ststeps li>div{min-width:0;flex:1}
+.stsrch{display:flex;align-items:center;gap:9px;margin-top:8px;padding:8px 10px;background:#fff;border:3px solid var(--ink);border-radius:12px;box-shadow:4px 4px 0 #3fd6d0,4px 4px 0 2px var(--ink);color:#6b5a78}
+.stsrch>svg{width:20px;height:20px;flex:none}
+.stsrch img{width:38px;height:38px;flex:none;border:2px solid var(--ink);border-radius:9px;display:block;background:#ffe26e}
+.stsrch b{min-width:0;color:var(--ink);font-weight:800;font-size:clamp(17px,5.6vw,22px);line-height:1.08;letter-spacing:.02em;text-transform:uppercase;-webkit-user-select:all;user-select:all}
+.stman{display:grid;gap:6px;font-size:12.5px;font-weight:700;line-height:1.3}
+.stman input{width:100%;height:48px;padding:0 10px;font:700 16px/1 "Futura","Avenir Next Condensed","Trebuchet MS",system-ui,sans-serif;color:var(--ink);background:#fff;border:3px solid var(--ink);border-radius:8px;-webkit-user-select:text;user-select:text}
+.shov-btns>.on{background:var(--green);box-shadow:0 4px 0 #2f7a4c}
 .shcard :focus-visible{outline:3px solid #1c64ff;outline-offset:2px}
 .shst{min-height:15px;margin:-4px 0 -3px;text-align:center;font-size:12.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#1f7a45}
 @media (max-height:520px) and (orientation:landscape){
@@ -1027,15 +1040,41 @@ function resetToStart(){}
 /* ------------------------------------------------------------ result: App Store link, share poster */
 const SHARE_URL="https://www.absolutepitchtrainer.app/who-did-it";
 /* where the visitor came from decides the campaign tag (no cookies, no storage: user agent and referrer only) */
+const UA=navigator.userAgent||"";
+let REFHOST="";try{REFHOST=document.referrer?new URL(document.referrer).hostname.toLowerCase():""}catch(e){}
+/* TikTok's in-app browser on iOS opens no App Store link at all. Same detection as the landing page (campaign.ts):
+   the user agent, or an iOS webview (WKWebView: no "Safari/" token) reached from TikTok's link-safety page or tiktok.com. */
+const IOS_WV=/iPhone|iPad|iPod/.test(UA)&&/AppleWebKit/.test(UA)&&!/Safari\//.test(UA);
+const TT_REF=/^([a-z0-9-]+\.)*tiktoklinksafety\.(eu|com)$/.test(REFHOST)||/(^|\.)tiktok\.com$/.test(REFHOST);
+const TT_UA=/BytedanceWebview|ByteLocale|ByteFullLocale|musical_ly|TikTok|trill_/i.test(UA);
+const TT_WV=TT_UA||(TT_REF&&IOS_WV);
 function storeCT(){
-  const ua=navigator.userAgent||"";let host="";try{host=new URL(document.referrer).hostname}catch(e){}
-  if(/BytedanceWebview|musical_ly|TikTok/i.test(ua))return"game_tiktok";
-  if(/Instagram/.test(ua))return"game_instagram";
-  if(/(^|\.)(youtube\.com|youtu\.be)$/i.test(host))return"game_youtube";
+  if(TT_UA||TT_REF)return"game_tiktok";
+  if(/Instagram/i.test(UA))return"game_instagram";
+  if(/(^|\.)(youtube\.com|youtu\.be)$/i.test(REFHOST))return"game_youtube";
   return"game";
 }
 storeEl.href=`https://apps.apple.com/app/apple-store/id6762354184?pt=117720297&ct=${storeCT()}&mt=8`;
 storeEl.addEventListener("click",e=>{if(!G.armed)e.preventDefault()});
+/* Inside TikTok the button cannot be a link: it opens a card that says how to find the app. Other iOS webviews keep the link;
+   if the page is still in front 1.5 s after the tap, the store did not open and the same card appears. */
+if(TT_WV){
+  storeEl.removeAttribute("href");storeEl.removeAttribute("target");storeEl.removeAttribute("rel");
+  storeEl.setAttribute("role","button");storeEl.tabIndex=0;storeEl.setAttribute("aria-haspopup","dialog");
+  storeEl.addEventListener("click",e=>{e.preventDefault();if(G.armed)openStore(storeEl)});
+  storeEl.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();storeEl.click()}});
+}else if(IOS_WV){
+  let netT=0;
+  storeEl.addEventListener("click",()=>{
+    if(!G.armed)return;
+    clearTimeout(netT);let left=false;const leave=()=>{left=true};
+    document.addEventListener("visibilitychange",leave);addEventListener("pagehide",leave);addEventListener("blur",leave);
+    netT=setTimeout(()=>{
+      document.removeEventListener("visibilitychange",leave);removeEventListener("pagehide",leave);removeEventListener("blur",leave);
+      if(!left&&document.visibilityState==="visible")openStore(storeEl);
+    },1500);
+  });
+}
 function dropShare(){SHR.job++;SHR.ready=false;SHR.blob=null;SHR.file=null;if(SHR.url){try{URL.revokeObjectURL(SHR.url)}catch(e){}}SHR.url=null;SHR.canFiles=false}
 const limitTxt=()=>G.limit==null?"over 50 cents":G.limit+" cents";
 const solvedN=()=>G.cases.filter(c=>c.state==="caught").length;
@@ -1147,6 +1186,72 @@ ${SHR.url?`<img class="shimg" alt="" draggable="false">`:""}
   try{appEl.inert=true}catch(e){}
   el.querySelector(".copy").focus();
   say("Share your poster. Copy the link or save the image.");
+}
+/* "Get the app" card: same overlay look as the share card */
+const SITE_HOME="https://www.absolutepitchtrainer.app";
+let stov=null,stFrom=null;
+function storeLinkText(){const c=storeCT();return`${SITE_HOME}/en${c==="game_tiktok"?"?from=tiktok":c==="game_instagram"?"?from=instagram":""}`}
+function openStore(from){
+  if(stov||shov)return;
+  stFrom=from||document.activeElement;
+  const ttish=TT_WV||storeCT()==="game_tiktok";
+  const el=document.createElement("div");el.id="stov";el.setAttribute("role","dialog");el.setAttribute("aria-modal","true");el.setAttribute("aria-labelledby","stov-t");
+  const LINK=storeLinkText(),NAME="Absolute Pitch Trainer";
+  el.innerHTML=`<div class="shcard"><h2 id="stov-t">Get the app</h2>
+<button type="button" class="shx" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
+<p class="stwhy">${ttish?"TikTok blocks App Store links.":"This browser could not open the App Store."}</p>
+<ol class="ststeps"><li><span class="n" aria-hidden="true">1</span><div>Open the App Store on your iPhone.</div></li>
+<li><span class="n" aria-hidden="true">2</span><div>Search for<div class="stsrch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg><img src="/app-icons/gig-poster.png" alt="" width="38" height="38" draggable="false"><b>${NAME}</b></div></div></li></ol>
+<div class="shst" role="status" aria-live="polite"></div>
+<div class="shov-btns"><button type="button" class="cname">Copy name</button><button type="button" class="alt clink">Copy link</button></div>
+<p class="shhint">Or copy the link and open it in Safari.</p></div>`;
+  document.body.appendChild(el);stov=el;
+  const img=el.querySelector(".stsrch img");img.addEventListener("error",()=>{img.style.display="none"});
+  const st=el.querySelector(".shst"),card=el.querySelector(".shcard");let tm=0;
+  const say2=m=>{st.textContent="";setTimeout(()=>{st.textContent=m},20)};
+  const execT=txt=>{
+    const prev=document.activeElement,ta=document.createElement("textarea");ta.value=txt;ta.setAttribute("aria-hidden","true");
+    ta.style.cssText="position:fixed;top:0;left:0;width:1px;height:1px;opacity:0;font-size:16px";card.appendChild(ta);
+    let ok=false;try{ta.focus();ta.select();ta.setSelectionRange(0,txt.length);ok=document.execCommand("copy")}catch(e){}
+    ta.remove();try{prev&&prev.focus()}catch(e){}return ok;
+  };
+  const doCopy=async(btn,txt,label)=>{
+    let ok=false;
+    try{if(navigator.clipboard&&navigator.clipboard.writeText){await navigator.clipboard.writeText(txt);ok=true}}catch(e){}
+    if(!ok)ok=execT(txt);
+    clearTimeout(tm);
+    el.querySelectorAll(".shov-btns>*").forEach(b=>{b.classList.remove("on");b.textContent=b.classList.contains("clink")?"Copy link":"Copy name"});
+    const old=el.querySelector(".stman");if(old)old.remove();
+    if(ok){btn.classList.add("on");btn.textContent="Copied";say2("Copied");tm=setTimeout(()=>{btn.classList.remove("on");btn.textContent=label},2200)}
+    else{
+      const m=document.createElement("label");m.className="stman";m.innerHTML=`<span>Press and hold the text, then tap Copy.</span><input type="text" readonly aria-label="Text to copy">`;
+      const inp=m.querySelector("input");inp.value=txt;inp.addEventListener("focus",()=>inp.select());
+      el.querySelector(".shhint").replaceWith(m);try{inp.focus();inp.select()}catch(e){}
+      say2("");
+    }
+  };
+  const cn=el.querySelector(".cname"),cl=el.querySelector(".clink");
+  cn.addEventListener("click",()=>doCopy(cn,NAME,"Copy name"));
+  cl.addEventListener("click",()=>doCopy(cl,LINK,"Copy link"));
+  el.querySelector(".shx").addEventListener("click",()=>closeStore());
+  el.addEventListener("pointerdown",e=>{if(e.target===el)closeStore()});
+  el.addEventListener("keydown",e=>{
+    if(e.key==="Escape"){e.preventDefault();e.stopPropagation();closeStore();return}
+    if(e.key!=="Tab")return;
+    const f=[...el.querySelectorAll("button,a[href],input")].filter(x=>!x.disabled&&x.offsetParent!==null);if(!f.length)return;
+    const a=f[0],z=f[f.length-1];
+    if(e.shiftKey&&(document.activeElement===a||!el.contains(document.activeElement))){e.preventDefault();z.focus()}
+    else if(!e.shiftKey&&(document.activeElement===z||!el.contains(document.activeElement))){e.preventDefault();a.focus()}
+  });
+  try{appEl.inert=true}catch(e){}
+  cn.focus();
+  say("Get the app. Search the App Store for Absolute Pitch Trainer, or copy the name or the link.");
+}
+function closeStore(){
+  if(!stov)return;
+  stov.remove();stov=null;try{appEl.inert=false}catch(e){}
+  if(stFrom&&stFrom.focus&&document.contains(stFrom))try{stFrom.focus()}catch(e){}
+  stFrom=null;
 }
 function closeShare(quiet){
   if(!shov)return;
@@ -1574,6 +1679,7 @@ const testHook={
   mugs(){return G.cases.map(c=>c.mug?c.mug.toDataURL("image/png").length:0)},
   poster(j){return posters[j].cv.toDataURL("image/png")},
   sharePoster(){return drawShare().toDataURL("image/png")},
+  store(){return{overlay:!!stov,tt:TT_WV,ct:storeCT(),href:storeEl.getAttribute("href"),role:storeEl.getAttribute("role")}},
   share(){return{ready:SHR.ready,canFiles:SHR.canFiles,hasUrl:!!SHR.url,armed:!!G.armed,store:storeEl.href,shareDisabled:shareBtn.disabled,overlay:!!shov}},
   mug(j){return G.cases[j].mug&&G.cases[j].mug.toDataURL("image/png")},
   hit:()=>hb.map(h=>({...h})),

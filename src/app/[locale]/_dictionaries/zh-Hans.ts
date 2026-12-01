@@ -28,9 +28,19 @@ const zhHans: Dictionary = {
     heroLink: "玩听音小测试",
     navLink: "Who did it?",
   },
-  inApp: {
-    tiktokHint: "如果 App Store 没有打开,请点击 •••,然后选择“在浏览器中打开”。",
-    dismiss: "关闭",
+  storeCard: {
+    title: "获取应用",
+    blockedTikTok: "TikTok 会屏蔽 App Store 链接。",
+    blockedOther: "此浏览器无法打开 App Store。",
+    step1: "在你的 iPhone 上打开 App Store",
+    step2: "搜索",
+    copyName: "复制名称",
+    copyLink: "复制链接",
+    copied: "已复制",
+    manual: "长按文字，然后选择“拷贝”。",
+    close: "关闭",
+    fieldLabel: "要复制的文字",
+    linkHint: "或者复制链接，在 Safari 中打开。",
   },
   features: {
     eyebrow: "为真正的耳朵而设计",
