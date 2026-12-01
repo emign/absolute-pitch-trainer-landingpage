@@ -17,6 +17,18 @@ const nextConfig: NextConfig = {
       permanent: false,
     }));
   },
+  // Unlinked test area: static pages in public/test (built in web-test/ of the app repo).
+  async rewrites() {
+    return [{ source: "/test/wer-wars", destination: "/test/wer-wars.html" }];
+  },
+  async headers() {
+    return [
+      {
+        source: "/test/:path*",
+        headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }],
+      },
+    ];
+  },
   // Pin Turbopack to this directory; the repo root contains another lockfile
   // (marketing-screenshots/) and Next would otherwise pick the wrong one.
   turbopack: {
