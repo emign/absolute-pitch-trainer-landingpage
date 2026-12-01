@@ -83,14 +83,14 @@ export default function ConsentAndAnalytics({ dict }: Props) {
         </>
       )}
       {decision === "pending" && (
-        <div className="fixed inset-x-0 bottom-0 z-50 px-4 pb-4 sm:px-6 sm:pb-6 pointer-events-none">
+        <div className="fixed inset-x-0 bottom-0 z-50 px-1.5 pb-[max(0.25rem,env(safe-area-inset-bottom))] sm:px-6 sm:pb-3 pointer-events-none">
           <div
             role="dialog"
             aria-modal="false"
             aria-labelledby="consent-body"
-            className="gp-card pointer-events-auto mx-auto max-w-2xl rounded-2xl border border-[var(--color-rule)] bg-[var(--color-surface)]/95 backdrop-blur-md p-4 sm:p-5 shadow-2xl"
+            className="gp-card pointer-events-auto mx-auto flex max-w-6xl items-center gap-3 rounded-xl border border-[var(--color-rule)] bg-[var(--color-surface)]/95 backdrop-blur-md px-2.5 py-1.5 max-sm:gap-2 sm:gap-5 sm:px-5 sm:py-2 shadow-2xl"
           >
-            <p id="consent-body" className="text-sm leading-relaxed text-[var(--color-text)]">
+            <p id="consent-body" className="min-w-0 flex-1 text-[11px] leading-[1.28] text-[var(--color-text)] sm:text-[13px] sm:leading-snug">
               {dict.consent.body}{" "}
               <a
                 href={PRIVACY_URL}
@@ -102,16 +102,16 @@ export default function ConsentAndAnalytics({ dict }: Props) {
               </a>
               .
             </p>
-            <div className="mt-3 flex flex-wrap items-center justify-end gap-2">
+            <div className="flex shrink-0 flex-col items-stretch gap-1.5 sm:flex-row sm:items-center sm:gap-2">
               <button
                 onClick={() => decide("declined")}
-                className="gp-btn gp-btn--quiet gp-btn--sm rounded-full border border-[var(--color-rule)] px-4 py-2 text-sm font-semibold text-[var(--color-text-muted)] hover:bg-[var(--color-bg-lift)] transition"
+                className="gp-btn gp-btn--quiet gp-btn--sm rounded-full border border-[var(--color-rule)] px-3 py-1.5 text-xs max-sm:min-h-[34px] max-sm:px-2! max-sm:py-1! max-sm:text-[11px]! sm:text-sm font-semibold text-[var(--color-text-muted)] hover:bg-[var(--color-bg-lift)] transition"
               >
                 {dict.consent.decline}
               </button>
               <button
                 onClick={() => decide("accepted")}
-                className="gp-btn gp-btn--sm rounded-full bg-[var(--color-primary)] px-5 py-2 text-sm font-bold text-white shadow-lg shadow-[var(--color-primary)]/30 hover:bg-[var(--color-primary-bright)] transition"
+                className="gp-btn gp-btn--sm rounded-full bg-[var(--color-primary)] px-3 py-1.5 text-xs max-sm:min-h-[34px] max-sm:px-2! max-sm:py-1! max-sm:text-[11px]! sm:text-sm font-bold text-white shadow-lg shadow-[var(--color-primary)]/30 hover:bg-[var(--color-primary-bright)] transition"
               >
                 {dict.consent.accept}
               </button>
