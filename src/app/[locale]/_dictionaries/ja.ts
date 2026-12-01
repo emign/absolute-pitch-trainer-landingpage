@@ -25,7 +25,6 @@ const ja: Dictionary = {
     button: "いますぐ遊ぶ",
     meta: "全8事件 · ハート3つ · ダウンロード不要",
     alt: "クラブのステージでトロンボーンを吹く4人の音符キャラクター。1人だけ音が外れている",
-    heroLink: "耳のテストで遊ぶ",
     navLink: "Who did it?",
   },
   storeCard: {

@@ -24,7 +24,6 @@ export type Dictionary = {
     button: string;
     meta: string;
     alt: string;
-    heroLink: string;
     navLink: string;
   };
   storeCard: {

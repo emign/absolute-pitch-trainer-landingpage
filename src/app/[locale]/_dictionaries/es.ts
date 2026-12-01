@@ -25,7 +25,6 @@ const es: Dictionary = {
     button: "Jugar ahora",
     meta: "8 casos · 3 corazones · sin descargar",
     alt: "Cuatro figuras de notas con trombones en un escenario de club, una de ellas desafina",
-    heroLink: "Jugar al test de oído",
     navLink: "Who did it?",
   },
   storeCard: {

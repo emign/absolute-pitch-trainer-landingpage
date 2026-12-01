@@ -89,8 +89,7 @@ export default async function LocalePage({ params }: Props) {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqLd) }}
       />
       <Nav locale={locale} dict={dict} />
-      <Hero locale={locale} dict={dict} />
-      <WhoDidIt locale={locale} dict={dict} />
+      <Hero locale={locale} dict={dict} card={<WhoDidIt locale={locale} dict={dict} />} />
       <Features dict={dict} />
       <Showcase locale={locale} dict={dict} />
       <Science dict={dict} />

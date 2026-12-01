@@ -25,7 +25,6 @@ const fr: Dictionary = {
     button: "Jouer maintenant",
     meta: "8 affaires · 3 cœurs · sans téléchargement",
     alt: "Quatre personnages en forme de note avec des trombones sur une scène de club, l'un d'eux joue faux",
-    heroLink: "Jouer au test d'oreille",
     navLink: "Who did it?",
   },
   storeCard: {

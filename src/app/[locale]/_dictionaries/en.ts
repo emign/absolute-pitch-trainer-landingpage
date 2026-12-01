@@ -25,7 +25,6 @@ const en: Dictionary = {
     button: "Play now",
     meta: "8 cases · 3 hearts · no download",
     alt: "Four note figures with trombones on a club stage, one of them out of tune",
-    heroLink: "Play the ear test",
     navLink: "Who did it?",
   },
   storeCard: {

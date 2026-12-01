@@ -30,7 +30,7 @@ export function Heart({ className = "" }: { className?: string }) {
 export default function WhoDidIt({ locale, dict }: Props) {
   const t = dict.whoDidIt;
   return (
-    <section className="relative mx-auto max-w-6xl px-5 sm:px-8 pt-4 pb-16 sm:pb-24" aria-labelledby="who-did-it-title">
+    <section className="relative" aria-labelledby="who-did-it-title">
       <div className="gp-teaser gp-card gp-card--yellow gp-tilt-l group relative isolate grid gap-7 overflow-hidden rounded-[2rem] border border-[var(--color-rule)] bg-gradient-to-br from-[var(--color-bg-lift)] via-[var(--color-surface)] to-[var(--color-bg-lift)] p-6 sm:p-10 md:grid-cols-[1fr_1.05fr] md:items-center md:gap-10 lg:p-12 motion-safe:transition-transform motion-safe:duration-200 motion-safe:hover:-translate-y-1">
         <div className="gp-hide absolute -left-16 -top-20 h-64 w-64 rounded-full bg-[var(--color-primary)]/20 blur-3xl" aria-hidden />
 

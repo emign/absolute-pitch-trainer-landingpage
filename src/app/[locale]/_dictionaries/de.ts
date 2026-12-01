@@ -25,7 +25,6 @@ const de: Dictionary = {
     button: "Jetzt spielen",
     meta: "8 Fälle · 3 Herzen · ohne Download",
     alt: "Vier Notenfiguren mit Posaunen auf einer Clubbühne, eine davon spielt verstimmt",
-    heroLink: "Gehörtest spielen",
     navLink: "Who did it?",
   },
   storeCard: {

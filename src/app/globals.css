@@ -596,6 +596,208 @@ html:not([data-palette="gig-poster"]) .gp-teaser-title { color: var(--color-text
 
 /*
  * ================================================================
+ * "Who did it?" poster band (WhoDidItBand.tsx): one link above the hero headline.
+ * Phone: picture left, label / title / button right (~110 px tall). md+: one slim strip,
+ * and from lg the one-line sub as well. Classic palettes get a plain panel in their own
+ * colours, Gig Poster a yellow tilted sticker with hard shadows.
+ * ================================================================
+ */
+.wb {
+  --wb-shot-w: clamp(112px, 31vw, 128px);
+  display: grid;
+  grid-template-columns: var(--wb-shot-w) minmax(0, 1fr);
+  grid-template-areas: "shot text" "shot play";
+  grid-template-rows: auto auto;
+  align-content: center;
+  align-items: center;
+  column-gap: 12px;
+  row-gap: 7px;
+  padding: 9px 10px;
+  border: 2px solid var(--color-primary);
+  border-radius: 20px;
+  background: linear-gradient(135deg, color-mix(in srgb, var(--color-primary) 24%, var(--color-bg-lift)), var(--color-bg-lift) 70%);
+  box-shadow: 0 10px 28px -8px color-mix(in srgb, var(--color-primary) 55%, transparent);
+  color: var(--color-text);
+  text-decoration: none;
+}
+.wb-shot {
+  grid-area: shot;
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 560 / 376;
+  overflow: hidden;
+  border-radius: 12px;
+  background: #1a0d12;
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--color-text) 18%, transparent);
+}
+.wb-img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.wb-text {
+  grid-area: text;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+  container-type: inline-size;
+}
+.wb-label {
+  font-size: 10px;
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--color-secondary);
+  text-wrap: balance;
+}
+.wb-title {
+  display: block;
+  font-size: min(2.2rem, 14.2cqw);
+  line-height: 0.95;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--color-text);
+}
+.wb-sub { display: none; }
+.wb-play {
+  grid-area: play;
+  justify-self: start;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 12px;
+  border-radius: 999px;
+  background: var(--color-primary);
+  color: #fff;
+  font-size: 13px;
+  font-weight: 800;
+  line-height: 1.1;
+  white-space: nowrap;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .wb { transition: transform 0.15s ease, box-shadow 0.15s ease; }
+  .wb:hover { transform: translateY(-2px); }
+  .wb:active { transform: translateY(0) scale(0.995); }
+}
+.wb:hover .wb-play { background: var(--color-primary-bright); }
+.wb:focus-visible { outline: 3px solid var(--color-secondary); outline-offset: 3px; }
+
+@media (min-width: 768px) {
+  .wb {
+    --wb-shot-w: 156px;
+    grid-template-columns: var(--wb-shot-w) auto minmax(0, 1fr);
+    grid-template-areas: "shot text play";
+    grid-template-rows: auto;
+    column-gap: 24px;
+    padding: 10px 18px 10px 10px;
+  }
+  .wb-text { container-type: normal; gap: 6px; }
+  .wb-label { font-size: 12px; letter-spacing: 0.1em; }
+  .wb-title { font-size: 2.5rem; }
+  .wb-play { justify-self: end; padding: 11px 22px; font-size: 15px; gap: 9px; }
+}
+@media (min-width: 1024px) {
+  .wb {
+    grid-template-columns: var(--wb-shot-w) auto minmax(0, 1fr) auto;
+    grid-template-areas: "shot text sub play";
+    column-gap: 28px;
+  }
+  .wb-title { font-size: 3rem; }
+  .wb-sub {
+    grid-area: sub;
+    display: block;
+    max-width: 30rem;
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 1.35;
+    text-wrap: balance;
+    color: var(--color-text);
+  }
+}
+
+/* Gig Poster: yellow sticker, ink outline, hard offset shadow, a slight tilt. */
+[data-palette="gig-poster"] .wb {
+  border: 3px solid var(--gp-ink);
+  border-radius: 14px;
+  background: var(--gp-yellow);
+  box-shadow: 6px 7px 0 var(--gp-wall-shadow);
+  color: var(--gp-ink);
+  rotate: -0.7deg;
+}
+@media (prefers-reduced-motion: no-preference) {
+  [data-palette="gig-poster"] .wb { transition: rotate 0.15s ease, translate 0.12s ease, box-shadow 0.12s ease; }
+}
+[data-palette="gig-poster"] .wb:hover {
+  transform: none;
+  rotate: 0.3deg;
+  translate: -2px -3px;
+  box-shadow: 9px 11px 0 var(--gp-wall-shadow);
+}
+[data-palette="gig-poster"] .wb:active {
+  transform: none;
+  translate: 3px 3px;
+  box-shadow: 2px 3px 0 var(--gp-wall-shadow);
+}
+[data-palette="gig-poster"] .wb:focus-visible { outline-color: var(--gp-cream); }
+[data-palette="gig-poster"] .wb-shot {
+  border: 3px solid var(--gp-ink);
+  border-radius: 10px;
+  box-shadow: 4px 4px 0 var(--gp-ink);
+  rotate: 1.4deg;
+}
+[data-palette="gig-poster"] .wb-label {
+  font-family: var(--font-poster);
+  font-weight: 800;
+  font-synthesis: none;
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  color: var(--gp-ink);
+}
+[data-palette="gig-poster"] .wb-title {
+  font-size: min(2.7rem, 16.6cqw);
+  line-height: 0.92;
+  letter-spacing: 0.01em;
+  color: var(--gp-ink);
+  -webkit-text-stroke: 0;
+  text-shadow: 0.05em 0.055em 0 var(--gp-pink), 0.09em 0.1em 0 var(--gp-ink);
+  rotate: -1.5deg;
+  transform-origin: left center;
+  padding-right: 0.12em;
+}
+[data-palette="gig-poster"] .wb-sub { color: var(--gp-ink); font-weight: 700; }
+[data-palette="gig-poster"] .wb-play {
+  border: 2.5px solid var(--gp-ink);
+  border-radius: 12px;
+  background: var(--gp-pink);
+  color: var(--gp-ink);
+  box-shadow: 3px 3px 0 var(--gp-ink);
+  font-family: var(--font-poster);
+  font-weight: 800;
+  font-synthesis: none;
+  font-size: 15px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  padding: 5px 11px;
+}
+[data-palette="gig-poster"] .wb:hover .wb-play { background: var(--gp-pink); box-shadow: 4px 4px 0 var(--gp-ink); }
+@media (min-width: 768px) {
+  [data-palette="gig-poster"] .wb-title { font-size: 3.1rem; }
+  [data-palette="gig-poster"] .wb-label { font-size: 13px; letter-spacing: 0.1em; }
+  [data-palette="gig-poster"] .wb-play { font-size: 18px; padding: 8px 20px; }
+}
+@media (min-width: 1024px) {
+  [data-palette="gig-poster"] .wb-title { font-size: 3.6rem; }
+}
+
+@media (max-width: 380px) {
+  .wb-play { padding-left: 10px; padding-right: 10px; font-size: 12.5px; gap: 5px; }
+  [data-palette="gig-poster"] .wb-play { font-size: 13.5px; padding: 5px 9px; letter-spacing: 0.02em; }
+}
+
+/* "How it works": a plain text link in the hero (Gig Poster draws it on the purple wall). */
+[data-palette="gig-poster"] .gp-textlink { text-decoration-color: var(--gp-yellow); }
+
+/*
+ * ================================================================
  * "Get the app" card (StoreCard.tsx): shown where the App Store cannot be
  * opened (TikTok's in-app browser). Base rules suit the four classic
  * palettes; the Gig Poster block below turns it into a paper note.

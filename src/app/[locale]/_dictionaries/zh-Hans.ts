@@ -25,7 +25,6 @@ const zhHans: Dictionary = {
     button: "马上开玩",
     meta: "8个案件 · 3颗爱心 · 无需下载",
     alt: "俱乐部舞台上拿着长号的四个音符角色,其中一个跑调了",
-    heroLink: "玩听音小测试",
     navLink: "Who did it?",
   },
   storeCard: {

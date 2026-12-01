@@ -1,24 +1,32 @@
+import type { ReactNode } from "react";
 import HeroVideo from "./HeroVideo";
 import { MusicNoteIcon } from "./Icons";
 import type { Locale } from "../_dictionaries/config";
 import HeroActions from "./HeroActions";
+import WhoDidItBand from "./WhoDidItBand";
 import type { Dictionary } from "../_dictionaries/types";
 
 type Props = {
   locale: Locale;
   dict: Dictionary;
+  /** The "Who did it?" card. On phones it sits between the text and the video; from lg it is the grid's second row. */
+  card?: ReactNode;
 };
 
 const NOTE_LABELS = ["C", "D", "E", "F", "G", "A", "B"] as const;
 
-export default function Hero({ dict }: Props) {
+export default function Hero({ dict, card }: Props) {
   return (
     <section className="relative isolate overflow-hidden border-b border-[var(--color-rule)]/60">
       <div className="aurora absolute inset-0 -z-10" aria-hidden />
       <div className="gp-hide absolute inset-x-0 -top-32 -z-10 h-[420px] bg-gradient-to-b from-[var(--color-primary)]/20 via-transparent to-transparent blur-3xl" aria-hidden />
 
-      <div className="mx-auto max-w-6xl px-5 sm:px-8 pt-16 sm:pt-24 pb-20 sm:pb-32 grid lg:grid-cols-[1.05fr_0.95fr] gap-12 lg:gap-16 items-center">
-        <div className="text-left">
+      <div className="mx-auto max-w-6xl px-5 sm:px-8 pt-3 sm:pt-5">
+        <WhoDidItBand dict={dict} />
+      </div>
+
+      <div className="mx-auto max-w-6xl px-5 sm:px-8 pt-6 sm:pt-8 lg:pt-9 pb-20 sm:pb-32 grid lg:grid-cols-[1.05fr_0.95fr] gap-9 sm:gap-12 lg:gap-x-16 lg:gap-y-14 lg:items-start">
+        <div className="text-left lg:col-start-1 lg:row-start-1">
           {/* Keyword-bearing H1 for SEO + screen readers. Visible hero
               below stays as the brand-voice display headline (h2). */}
           <h1 className="sr-only">{dict.hero.seoHeadline}</h1>
@@ -28,7 +36,7 @@ export default function Hero({ dict }: Props) {
             {dict.hero.eyebrow}
           </div>
 
-          <h2 className="headline gp-hero-headline mt-6 text-[clamp(2.6rem,7vw,5.5rem)] text-[var(--color-text)]" aria-hidden>
+          <h2 className="headline gp-hero-headline mt-4 sm:mt-5 text-[clamp(2.6rem,7vw,5.5rem)] lg:text-[clamp(2.8rem,4vw,4.4rem)] text-[var(--color-text)]" aria-hidden>
             {dict.hero.headline.map((line, i) => (
               <span
                 key={i}
@@ -45,13 +53,13 @@ export default function Hero({ dict }: Props) {
             ))}
           </h2>
 
-          <p className="mt-6 max-w-xl text-base sm:text-lg text-[var(--color-text-muted)] leading-relaxed">
+          <p className="mt-4 sm:mt-5 max-w-xl text-base sm:text-lg text-[var(--color-text-muted)] leading-relaxed">
             {dict.hero.sub}
           </p>
 
           <a
             href="#features"
-            className="gp-tape gp-tape--pink mt-6 inline-flex items-center gap-2 rounded-full border border-[var(--color-primary)]/40 bg-[var(--color-primary)]/10 px-4 py-2 text-sm font-bold text-[var(--color-text)] hover:bg-[var(--color-primary)]/20 transition"
+            className="gp-tape gp-tape--pink mt-4 sm:mt-5 inline-flex items-center gap-2 rounded-full border border-[var(--color-primary)]/40 bg-[var(--color-primary)]/10 px-4 py-2 text-sm font-bold text-[var(--color-text)] hover:bg-[var(--color-primary)]/20 transition"
           >
             <span aria-hidden>✦</span>
             {dict.hero.news}
@@ -62,10 +70,9 @@ export default function Hero({ dict }: Props) {
             cta={dict.hero.cta}
             secondary={dict.hero.secondary}
             play={dict.whoDidIt.button}
-            playLink={dict.whoDidIt.heroLink}
           />
 
-          <div className="mt-8 flex items-center gap-4 text-xs text-[var(--color-text-muted)]">
+          <div className="mt-6 sm:mt-8 flex items-center gap-4 text-xs text-[var(--color-text-muted)]">
             <span className="inline-flex items-center gap-1.5">
               <MusicNoteIcon size={14} />
               {dict.hero.badge}
@@ -77,8 +84,10 @@ export default function Hero({ dict }: Props) {
           </div>
         </div>
 
+        {card ? <div className="lg:col-span-2 lg:row-start-2">{card}</div> : null}
+
         {/* Marketing short "Can you name this note?" — brings its own phone frame */}
-        <div className="gp-stage relative mx-auto w-full max-w-[340px] sm:max-w-[380px]">
+        <div className="gp-stage relative mx-auto w-full max-w-[340px] sm:max-w-[380px] lg:col-start-2 lg:row-start-1">
           <div
             className="gp-hide absolute -inset-10 -z-10 rounded-full bg-[var(--color-primary)]/15 blur-3xl"
             aria-hidden
