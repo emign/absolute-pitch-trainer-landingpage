@@ -12,9 +12,11 @@ import { ChevronDownIcon } from "./Icons";
 type Props = {
   current: Locale;
   label: string;
+  /** Per-language target when the page has its own slug in each language (Learn pages). */
+  alternates?: Partial<Record<Locale, string>>;
 };
 
-export default function LanguageSwitcher({ current, label }: Props) {
+export default function LanguageSwitcher({ current, label, alternates }: Props) {
   const router = useRouter();
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
@@ -39,6 +41,12 @@ export default function LanguageSwitcher({ current, label }: Props) {
   }, [open]);
 
   function switchTo(next: Locale) {
+    const alt = alternates?.[next];
+    if (alt) {
+      router.push(alt);
+      setOpen(false);
+      return;
+    }
     // pathname looks like "/en" or "/en/foo" — swap the first segment.
     const segments = pathname.split("/").filter(Boolean);
     segments[0] = next;

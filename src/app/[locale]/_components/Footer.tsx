@@ -1,13 +1,16 @@
-import { PRIVACY_URL, SUPPORT_URL, type Locale } from "../_dictionaries/config";
+import { PRIVACY_URL, SUPPORT_URL, WHO_DID_IT_URL, type Locale } from "../_dictionaries/config";
 import type { Dictionary } from "../_dictionaries/types";
 import PaletteIcon from "./PaletteIcon";
+import { LEARN_UI } from "../_content/ui";
+import { learnHref } from "../_content/learn";
 
 type Props = {
   locale: Locale;
   dict: Dictionary;
 };
 
-export default function Footer({ dict }: Props) {
+export default function Footer({ locale, dict }: Props) {
+  const ui = LEARN_UI[locale];
   return (
     <footer className="gp-bar gp-bar--foot border-t border-[var(--color-rule)]/60 bg-[var(--color-bg-lift)]/40">
       <div className="mx-auto max-w-6xl px-5 sm:px-8 py-12 grid gap-10 sm:grid-cols-[1.2fr_1fr] sm:items-end">
@@ -31,6 +34,15 @@ export default function Footer({ dict }: Props) {
         </div>
 
         <div className="sm:text-right text-xs text-[var(--color-text-muted)]">
+          {/* Learn links: crawlable from every page. */}
+          <nav className="mb-4 flex flex-wrap gap-x-5 gap-y-2 sm:justify-end" aria-label={ui.navLabel}>
+            <a href={learnHref(locale)} className="font-bold hover:text-[var(--color-text)] transition">
+              {ui.navLabel}
+            </a>
+            <a href={WHO_DID_IT_URL} className="hover:text-[var(--color-text)] transition">
+              Who did it?
+            </a>
+          </nav>
           <nav className="flex flex-wrap gap-x-5 gap-y-2 sm:justify-end">
             <a
               href={SUPPORT_URL}

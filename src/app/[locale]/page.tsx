@@ -9,6 +9,7 @@ import Features from "./_components/Features";
 import Showcase from "./_components/Showcase";
 import Science from "./_components/Science";
 import FAQ from "./_components/FAQ";
+import LearnTeaser from "./_components/LearnTeaser";
 import CTA from "./_components/CTA";
 import Footer from "./_components/Footer";
 import StoreCard from "./_components/StoreCard";
@@ -93,6 +94,7 @@ export default async function LocalePage({ params }: Props) {
       <Features dict={dict} />
       <Showcase locale={locale} dict={dict} />
       <Science dict={dict} />
+      <LearnTeaser locale={locale} />
       <FAQ dict={dict} />
       <CTA dict={dict} />
       <Footer locale={locale} dict={dict} />

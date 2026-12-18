@@ -42,7 +42,9 @@ export const APP_STORE_DOWNLOAD_URL = `${APP_STORE_URL}?${APP_STORE_CAMPAIGN}&mt
 // Campaign token per traffic source. The server always renders "website"
 // (the pages are static); the client swaps in "tiktok" or "instagram" after
 // hydration when the visit comes from there (see _components/campaign.ts).
-export const CAMPAIGNS = ["website", "tiktok", "instagram"] as const;
+// "guides" = the Learn section and its tools (articles, pitch test), so App
+// Store Connect shows what the SEO content brings in on its own.
+export const CAMPAIGNS = ["website", "tiktok", "instagram", "guides"] as const;
 export type Campaign = (typeof CAMPAIGNS)[number];
 export const appStoreDownloadUrl = (ct: Campaign) =>
   `${APP_STORE_URL}?pt=117720297&ct=${ct}&mt=8`;

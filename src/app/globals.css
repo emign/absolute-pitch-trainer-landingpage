@@ -1051,3 +1051,75 @@ html:not([data-palette="gig-poster"]) .gp-teaser-title { color: var(--color-text
 [data-palette="gig-poster"] .sc-or { color: var(--gp-ink); }
 [data-palette="gig-poster"] .sc-search--mini { border-width: 2.5px; box-shadow: 3px 3px 0 var(--gp-turq), 3px 3px 0 2px var(--gp-ink); }
 [data-palette="gig-poster"] .sc-search--mini .sc-name { font-size: clamp(1rem, 4.8vw, 1.25rem); }
+
+/*
+ * ================================================================
+ * Learn section: article prose and the pitch test keys
+ * ================================================================
+ * Long reading text stays in the sans face at normal weight in every look
+ * (Rockwell Bold over a whole article is too heavy); headings follow the look.
+ */
+.ap-prose {
+  font-size: 1.0625rem;
+  line-height: 1.75;
+  color: var(--color-text);
+}
+.ap-prose > div > * + * { margin-top: 1.1em; }
+.ap-prose h2 {
+  margin-top: 2.4em;
+  font-size: clamp(1.5rem, 3.4vw, 2rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+  scroll-margin-top: 6rem;
+}
+.ap-prose h3 { margin-top: 1.8em; font-size: 1.2rem; font-weight: 800; line-height: 1.3; }
+.ap-prose > div a { color: var(--color-secondary); text-decoration: underline; text-underline-offset: 3px; }
+.ap-prose strong { font-weight: 800; }
+.ap-prose ul, .ap-prose ol { padding-left: 1.4em; }
+.ap-prose ul { list-style: disc; }
+.ap-prose ol { list-style: decimal; }
+.ap-prose li + li { margin-top: 0.4em; }
+.ap-prose li::marker { color: var(--color-secondary); }
+.ap-prose blockquote {
+  border-left: 4px solid var(--color-secondary);
+  padding: 0.2em 0 0.2em 1.1em;
+  font-weight: 600;
+}
+.ap-prose hr { border: 0; border-top: 1px solid var(--color-rule); margin: 2.5em 0; }
+.ap-prose .ap-table { overflow-x: auto; }
+.ap-prose table { width: 100%; border-collapse: collapse; font-size: 0.95rem; line-height: 1.45; }
+.ap-prose th, .ap-prose td { border: 1px solid var(--color-rule); padding: 0.55em 0.75em; text-align: left; vertical-align: top; }
+.ap-prose th { background: var(--color-bg-lift); font-weight: 800; }
+/* The sources list at the end: smaller. */
+.ap-prose h2:last-of-type + ol, .ap-prose h2:last-of-type + ul { font-size: 0.9rem; line-height: 1.55; }
+
+[data-palette="gig-poster"] .ap-prose h2 {
+  font-family: var(--font-poster);
+  font-weight: 800;
+  font-synthesis: none;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  color: var(--gp-cream);
+}
+[data-palette="gig-poster"] .ap-prose h3 { font-family: var(--font-slab); font-weight: 700; }
+[data-palette="gig-poster"] .ap-prose > div a { color: var(--gp-yellow); }
+[data-palette="gig-poster"] .ap-prose th { background: #37224b; }
+[data-palette="gig-poster"] .ap-prose th,
+[data-palette="gig-poster"] .ap-prose td { border-color: #5b3f78; }
+[data-palette="gig-poster"] .ap-prose blockquote { border-left-color: var(--gp-pink); }
+
+/* Pitch test keys: white and black like a keyboard, the note colour as a dot. */
+.pt-key { background: var(--color-surface); color: var(--color-text); }
+.pt-key--black { background: #0d0c0b; color: #f4f2ec; }
+.pt-key:not(:disabled):hover { border-color: var(--pt-color); }
+.pt-key:not(:disabled):active { translate: 0 2px; }
+[data-palette="gig-poster"] .pt-key {
+  background: var(--gp-cream);
+  color: var(--gp-ink);
+  border: 3px solid var(--gp-ink);
+  box-shadow: 3px 3px 0 color-mix(in srgb, var(--gp-paper) 52%, var(--gp-ink));
+}
+[data-palette="gig-poster"] .pt-key--black { background: var(--gp-ink); color: var(--gp-cream); }
+/* Note names: ♯ and ♭ from the system font, so they do not fall apart in the display faces. */
+.pt-name { font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", "Hiragino Sans", "PingFang SC", sans-serif; font-weight: 700; }

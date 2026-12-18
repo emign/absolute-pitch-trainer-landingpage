@@ -1,10 +1,15 @@
 "use client";
 
 import type { ReactNode } from "react";
-import { appStoreDownloadUrl } from "../_dictionaries/config";
+import { appStoreDownloadUrl, type Campaign } from "../_dictionaries/config";
 import { armStoreNet, openStoreCard, useCampaign } from "./campaign";
 
-type Props = { className?: string; children: ReactNode };
+type Props = {
+  className?: string;
+  children: ReactNode;
+  /** Campaign for a plain web visit (default "website"); TikTok/Instagram visits keep their own. */
+  webCampaign?: Campaign;
+};
 
 /**
  * App Store download link; the campaign token follows the visit's source (see campaign.ts).
@@ -12,8 +17,9 @@ type Props = { className?: string; children: ReactNode };
  * "how to get the app" card instead. Other iOS in-app webviews keep the link and show the
  * card only if the tap visibly did nothing. The server always renders the plain link.
  */
-export default function AppStoreLink({ className, children }: Props) {
-  const { ct, tiktokWebview, webview } = useCampaign();
+export default function AppStoreLink({ className, children, webCampaign }: Props) {
+  const { ct: sourceCt, tiktokWebview, webview } = useCampaign();
+  const ct = sourceCt === "website" && webCampaign ? webCampaign : sourceCt;
   if (tiktokWebview) {
     return (
       <button

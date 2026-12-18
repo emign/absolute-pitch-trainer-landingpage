@@ -18,6 +18,11 @@ Key facts:
 ## Pages
 
 - [Home (English)](https://absolutepitchtrainer.app/en): features, game modes, screenshots, the science behind it and FAQ
+- [Perfect pitch test (free, in the browser)](https://absolutepitchtrainer.app/en/learn/perfect-pitch-test): 24 recorded piano notes from three octaves, no reference tone, no feedback until the end; result as exact and within-a-semitone hits plus average answer time
+- [Guides on perfect pitch](https://absolutepitchtrainer.app/en/learn): research-based articles with sources, in all six languages
+  - [Can adults learn perfect pitch? What the research says](https://absolutepitchtrainer.app/en/learn/can-adults-learn-perfect-pitch): training studies with adults (Van Hedger et al. 2015 and 2019, Wong et al. 2025), what they found and their limits
+  - [Perfect pitch vs. relative pitch](https://absolutepitchtrainer.app/en/learn/perfect-pitch-vs-relative-pitch): the difference, when absolute pitch gets in the way, which one to train
+  - [How to train perfect pitch: a 15-minute daily routine](https://absolutepitchtrainer.app/en/learn/how-to-train-perfect-pitch): a practical plan built on the training studies
 - [Who did it? (free browser game, English)](https://absolutepitchtrainer.app/who-did-it): four note figures play the same note, one is out of tune by 50 down to 3 cents, tap the culprit; 8 cases, 3 hearts, nothing to install
 - [Support & Feedback](https://absolutepitchtrainer.app/support): help with purchases, restoring Premium, reminders, and reporting problems
 - [Privacy Policy & Impressum](https://absolutepitchtrainer.app/privacy): what data the app and the website handle
