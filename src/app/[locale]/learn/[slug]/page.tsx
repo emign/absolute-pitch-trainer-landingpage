@@ -12,6 +12,10 @@ import { loadArticle } from "../../_content/markdown";
 import { fill, formatDate, LEARN_UI } from "../../_content/ui";
 import { AppBox, DirectiveBox, EntryCard } from "../_components/Boxes";
 import PitchTest from "../_components/PitchTest";
+import ToneGenerator from "../_components/ToneGenerator";
+import FrequencyChart from "../_components/FrequencyChart";
+import { TONE_GENERATOR_UI } from "../../_content/tools/tone-generator";
+import { FREQUENCY_CHART_UI } from "../../_content/tools/note-frequencies";
 import { alternatesOf, cardData, entriesFor, hreflangOf, readingMinutes, SITE } from "../_components/learnData";
 
 export const dynamicParams = false;
@@ -51,6 +55,40 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     },
     twitter: { card: "summary", title: article.title, description: article.description },
   };
+}
+
+/** The interactive part of a tool page; its strings live next to the tool. */
+function toolFor(id: string, locale: Locale, url: string) {
+  const ui = LEARN_UI[locale];
+  if (id === "tone-generator") {
+    const t = TONE_GENERATOR_UI[locale];
+    return (
+      <ToneGenerator
+        strings={t}
+        noteNames={ui.noteNames}
+        decimal={FREQUENCY_CHART_UI[locale].decimal}
+        cta={<AppBox locale={locale} title={t.ctaTitle} body={t.ctaBody} button={t.ctaButton} />}
+      />
+    );
+  }
+  if (id === "note-frequencies") {
+    const t = FREQUENCY_CHART_UI[locale];
+    return (
+      <FrequencyChart
+        strings={t}
+        noteNames={ui.noteNames}
+        cta={<AppBox locale={locale} title={t.ctaTitle} body={t.ctaBody} button={t.ctaButton} />}
+      />
+    );
+  }
+  return (
+    <PitchTest
+      strings={ui.test}
+      noteNames={ui.noteNames}
+      pageUrl={url}
+      cta={<AppBox locale={locale} title={ui.test.ctaTitle} body={ui.test.ctaBody} button={ui.test.ctaButton} />}
+    />
+  );
 }
 
 export default async function LearnEntryPage({ params }: Props) {
@@ -143,16 +181,7 @@ export default async function LearnEntryPage({ params }: Props) {
           </p>
         </header>
 
-        {isTool && (
-          <div className="mt-10">
-            <PitchTest
-              strings={ui.test}
-              noteNames={ui.noteNames}
-              pageUrl={url}
-              cta={<AppBox locale={locale} title={ui.test.ctaTitle} body={ui.test.ctaBody} button={ui.test.ctaButton} />}
-            />
-          </div>
-        )}
+        {isTool && <div className="mt-10">{toolFor(entry.id, locale, url)}</div>}
 
         {!isTool && article.toc.length >= 3 && (
           <nav aria-label={ui.toc} className="gp-card gp-card--paper mt-10 rounded-2xl border border-[var(--color-rule)] bg-[var(--color-bg-lift)]/40 px-6 py-5">

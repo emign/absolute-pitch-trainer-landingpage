@@ -1,7 +1,7 @@
 # Translation brief: Learn articles for absolutepitchtrainer.app
 
 Source folder: /Users/nico/Documents/dev/landingpage-ratgeber/src/app/[locale]/_content/articles/
-Four English masters: pitch-test/en.md, adults/en.md, absolute-vs-relative/en.md, routine/en.md.
+English masters: <id>/en.md in every folder there (the brief you got names the ones to translate).
 Write your language's file next to each: <id>/<LOCALE>.md (e.g. adults/de.md). Touch NO other file.
 
 ## Goal
@@ -13,7 +13,7 @@ Native-quality web articles that rank in Google for the main search terms of you
 - title: contains the main keyword, ideally near the start; max ~65 characters (ja/zh ~32 characters).
 - Keep every Markdown element: "## " and "### " headings, lists, tables (same columns), bold, links.
 - Keep directive lines exactly as they are, alone on their line: ::app  ::test  ::game
-- Keep internal links exactly: (learn:adults) (learn:routine) (learn:absolute-vs-relative) (learn:pitch-test). Translate only the link text.
+- Keep internal links exactly as written, e.g. (learn:adults) (learn:pitch-test) (learn:tone-generator). Translate only the link text.
 - The final section "## Sources": translate the heading only (de "Quellen", fr "Sources", es "Fuentes", ja "出典", zh-Hans "参考来源"). Keep every citation entry unchanged in English (titles, journals, DOIs).
 - Author names (Van Hedger, Wong, Miyazaki, Levitin …) stay in Latin script; in ja/zh you may add nothing to them.
 
@@ -47,6 +47,13 @@ Native-quality web articles that rank in Google for the main search terms of you
   - ja / zh-Hans: full-width punctuation （、。：！？「」）; zh: one normal space between Chinese characters and Latin letters or digits ("24 个", "Van Hedger 等人"); ja: no spaces around Latin words is fine, but keep numbers half-width.
 - Headings in the table header and body: translate; keep the table's meaning.
 
+## Added 2026-12-19 (tools and articles 4–9)
+- Keep external links (https://…) and their URLs unchanged; translate only the link text if it is not a title.
+- Names of real people, bands, works, journals and institutions stay in their original form (ja/zh may add the common local name in brackets once for very famous people, e.g. モーツァルト (Mozart)).
+- Transposing instruments: use the normal instrument names of your language. de: "B-Klarinette", "Trompete in B", "Altsaxophon in Es", "Horn in F", written pitch = "notierter Ton", concert pitch = "klingender Ton"; fr: "clarinette en si♭", "sons réels" / "notes écrites"; es: "clarinete en si♭", "sonido real" / "nota escrita"; ja: "B♭管", "実音" / "記譜音"; zh-Hans: "降B调单簧管", "实际音高" / "记谱音高".
+- Units stay: Hz, cents (de "Cent", fr "cents", es "cents", ja "セント", zh "音分").
+- Extra search terms: de "Tongenerator online", "Stimmgabel online 440 Hz", "Frequenztabelle Noten", "Kammerton"; fr "générateur de fréquences", "diapason en ligne", "fréquences des notes", "la 440"; es "generador de tonos online", "diapasón online", "frecuencias de las notas", "la 440"; ja "トーンジェネレーター", "音叉 440Hz", "音名 周波数 一覧", "基準ピッチ"; zh-Hans "在线音频发生器", "音叉 440Hz", "音符频率表", "标准音高".
+
 ## Check before you finish
-- Re-read your four files once completely for natural flow and for the rules above (frontmatter keys, directives, learn: links, sources unchanged, note names).
-- Report back: the four file paths, and any phrase you were unsure about.
+- Re-read your files once completely for natural flow and for the rules above (frontmatter keys, directives, learn: links, sources unchanged, note names).
+- Report back: the file paths, and any phrase you were unsure about.
