@@ -49,6 +49,12 @@ const nextConfig: NextConfig = {
   },
   async headers() {
     return [
+      // Universal Links for the book's QR codes. The file has no extension, so
+      // the type is set here; Apple fetches it without following redirects.
+      {
+        source: "/.well-known/apple-app-site-association",
+        headers: [{ key: "Content-Type", value: "application/json" }],
+      },
       {
         source: "/test/:path*",
         headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }],

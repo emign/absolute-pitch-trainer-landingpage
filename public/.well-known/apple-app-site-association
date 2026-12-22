@@ -1,0 +1,13 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": ["9VXLRC283C.com.absolutepitch.trainer"],
+        "components": [
+          { "/": "/program", "comment": "The Program, hub" },
+          { "/": "/program/*", "comment": "QR codes in the book" }
+        ]
+      }
+    ]
+  }
+}
