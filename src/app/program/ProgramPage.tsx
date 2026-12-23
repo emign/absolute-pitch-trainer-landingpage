@@ -33,11 +33,14 @@ export function ProgramPage({ title, text, path }: { title: string; text: string
       <p className="mt-4 text-sm text-[var(--color-text-muted)]">
         If nothing opens, update the app first: The Program needs version 2.1 or later.
       </p>
+      <p className="mt-8 leading-relaxed">
+        <strong>No iPhone or iPad?</strong>{" "}
+        The app is not available for Android. Use the &ldquo;Without the app&rdquo; boxes in the book: they give you every exercise as a piano version.
+      </p>
 
       <p className="mt-10 border-t border-[var(--color-rule)] pt-6 text-sm leading-relaxed text-[var(--color-text-muted)]">
         The three big tests, stages 1 to 3 and the first note of the day are free. Stages 4 to 12 are part of Premium, a
-        one-time purchase. No iPhone or iPad? Every exercise in the book has a &ldquo;Without the app&rdquo; version for
-        the piano.
+        one-time purchase.
       </p>
       <p className="mt-6 text-sm">
         <Link href="/en" className="underline underline-offset-2">
