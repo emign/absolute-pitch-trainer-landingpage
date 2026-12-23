@@ -32,7 +32,7 @@ export default function PrivacyPage() {
           Privacy Policy
         </h1>
         <p className="mt-2 text-sm text-[var(--color-text-muted)]">
-          Last updated: 26 October 2026
+          Last updated: 23 December 2026
         </p>
       </header>
 
@@ -167,7 +167,7 @@ export default function PrivacyPage() {
           never runs.
         </p>
         <ul className="mt-4 list-disc pl-6 space-y-1">
-          <li><strong>Legal basis</strong>: your consent (Art. 6(1)(a) GDPR; § 25(1) TTDSG).</li>
+          <li><strong>Legal basis</strong>: your consent (Art. 6(1)(a) GDPR; § 25(1) TDDDG).</li>
           <li><strong>Processor</strong>: Vercel Inc., 340 S Lemon Ave #4133, Walnut, CA 91789, USA. Data transfer to the USA on the basis of EU Standard Contractual Clauses.</li>
           <li><strong>Retention</strong>: hashed identifier 24 h; aggregated counts 12 months.</li>
           <li><strong>Right to withdraw</strong>: you can withdraw consent at any time. The button below clears the saved decision and re-shows the consent banner on the next visit.</li>
@@ -182,7 +182,7 @@ export default function PrivacyPage() {
           address and browser User-Agent. The script itself sets no cookies.
         </p>
         <ul className="mt-4 list-disc pl-6 space-y-1">
-          <li><strong>Legal basis</strong>: your consent (Art. 6(1)(a) GDPR; § 25(1) TTDSG).</li>
+          <li><strong>Legal basis</strong>: your consent (Art. 6(1)(a) GDPR; § 25(1) TDDDG).</li>
           <li><strong>Processor</strong>: Metricool Software S.L., Spain (EU).</li>
           <li><strong>Right to withdraw</strong>: the button below withdraws consent for Vercel and Metricool together.</li>
         </ul>
@@ -247,7 +247,7 @@ export default function PrivacyPage() {
       <hr className="my-14 border-[var(--color-rule)]" />
 
       <section>
-        <h2 className="text-2xl font-bold tracking-tight">Impressum (§ 5 TMG)</h2>
+        <h2 className="text-2xl font-bold tracking-tight">Impressum (§ 5 DDG)</h2>
         <p className="mt-2 text-sm text-[var(--color-text-muted)]">
           Required by German law for commercially operated online services.
         </p>
@@ -274,19 +274,9 @@ export default function PrivacyPage() {
           [Anschrift wie oben]
         </p>
 
-        <h3 className="text-base font-semibold mt-6 mb-2">EU-Streitschlichtung</h3>
+        <h3 className="text-base font-semibold mt-6 mb-2">Verbraucherstreitbeilegung</h3>
         <p>
-          Die Europäische Kommission stellt eine Plattform zur
-          Online-Streitbeilegung (OS) bereit:{" "}
-          <a
-            href="https://ec.europa.eu/consumers/odr/"
-            target="_blank"
-            rel="noopener"
-            className="underline underline-offset-2 text-[var(--color-primary)] hover:text-[var(--color-primary-bright)]"
-          >
-            ec.europa.eu/consumers/odr
-          </a>
-          . Ich bin nicht bereit oder verpflichtet, an
+          Ich bin nicht bereit oder verpflichtet, an
           Streitbeilegungsverfahren vor einer
           Verbraucherschlichtungsstelle teilzunehmen.
         </p>

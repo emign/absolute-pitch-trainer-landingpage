@@ -6,7 +6,7 @@ import { useEffect, useState } from "react";
 import type { Dictionary } from "../_dictionaries/types";
 import { PRIVACY_URL } from "../_dictionaries/config";
 
-/// DSGVO/TTDSG-konform: Vercel Analytics wird NUR geladen, nachdem
+/// DSGVO/TDDDG-konform: Vercel Analytics wird NUR geladen, nachdem
 /// der Besucher explizit zugestimmt hat. Bis dahin zeigt ein
 /// Consent-Banner. Die Entscheidung wird in localStorage persistiert
 /// (`pitch-analytics-consent` = `accepted` | `declined`).
@@ -19,7 +19,7 @@ import { PRIVACY_URL } from "../_dictionaries/config";
 /// Vercel Analytics setzt keine Cookies und keine persistenten
 /// Browser-Identifier. Es verarbeitet aber HTTP-Anfragen serverseitig
 /// (inkl. IP-Adresse, die täglich rotierend gehasht wird) — unter
-/// strenger TTDSG-§-25-Auslegung gilt das als Zugriff auf das
+/// strenger TDDDG-§-25-Auslegung gilt das als Zugriff auf das
 /// Endgerät und ist daher einwilligungspflichtig.
 ///
 /// Metricool (Web-Statistik für die Social-Kampagnen) läuft hinter
